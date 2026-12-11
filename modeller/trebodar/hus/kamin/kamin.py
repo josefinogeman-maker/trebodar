@@ -1,21 +1,17 @@
 """Kaminen (#145): Rais 600:2 (glas framtill och på en sida) i en murad, putsad och kalkad skorsten i allrummets hörn
 mellan väggarna 2C och 2B, från golvet till innertaket, och en isolerad skorsten rakt upp genom taket.
 
-Två lägen att jämföra (rum.KAMIN_LAGE, miljövariabeln TREBODAR_KAMIN):
+Baksidan står mot 2C och den slutna sidan mot 2B. Fronten med det stora glaset är vänd mot rummet och matbordet
+(söderut, +y) och sidoglaset västerut längs 2C (−x): glaset på höger sida sett framifrån.
 
-- A (förvalt): baksidan mot 2C och den slutna sidan mot 2B. Fronten med det stora glaset är vänd mot rummet och
-  matbordet (söderut, +y) och sidoglaset västerut längs 2C (−x): glaset på höger sida sett framifrån.
-- B: baksidan mot 2B och den slutna sidan mot 2C. Fronten är vänd västerut längs 2C (−x) och sidoglaset mot rummet
-  och matbordet (söderut, +y): glaset på vänster sida sett framifrån.
-
-Måtten nedan är i skorstenens eget system: p från sidoväggens gips längs baksidans vägg och q från baksidans vägg ut i
-rummet (rum.kamin_plan lägger dem i plan).
+Måtten nedan är i skorstenens eget system: p från sidoväggen 2B:s gips längs 2C och q från 2C:s gips ut i rummet
+(rum.kamin_plan lägger dem i plan).
 
 Insatsen (Rais 600:2, installationsmanualen): 699 × 610 × 402 (bredd, höjd, djup), frontram 705 × 627 (antagen som
 för 600:3, 6 mm bredare än kroppen), rökstos Ø150 överst, 188 mm bakom fronten, underkanten 450 över golvet (golvet
 till dörrens underkant minst 300). Den står på två stöd av kalciumsilikat, i liv med skorstenens front och med
 glassidan i liv med skorstenens fria sida. Ramens kant står SIDA_FRI från sidoväggens gips (manualen: brännbart vid
-dörrens sida minst 350); i läge B 410, så att skorstenen går fri från takbalken i y 6 550.
+dörrens sida minst 350).
 
 Skorstenen (rum.KAMINMUR): mot väggarnas gips (manualen: 0 mm till brännbar vägg bakom med skivorna nedan), 502 djup
 (insatsen, 50 luft och 50 kalciumsilikat). Baksidan, väggsidan och fronten är 50 mm kalciumsilikat (Skamotec 225) och
@@ -30,10 +26,9 @@ Den isolerade skorstenen, Ø150/Ø250 rostfri (en CE-märkt systemskorsten med 5
 G50), går ända ned till stosen (manualen) och rakt upp, utan böjar: genom skivan över konvektionsöppningen, inne i den
 murade skorstenen, genom innertaket, isoleringen och taket mellan takbalkarna (minst 50 mm till trä) och upp till
 800 mm över mittre huskroppens nock (manualen: minst 80 cm över nocken och minst 3 m från insatsens överkant). Den
-kommer upp på takfallet 2NV nära dalen DB2 och blir därför hög över taket. I läge A står den i en fyrkantig
-inklädnad av takets plåt, 560 × 560, med avtäckning och mynningen strax över den; i läge B står den för nära dalen
-för inklädnaden (rändalen går 300 mm ut från dallinjen) och är rund med krage. Hålen genom innertaket, isoleringen och
-taket skärs i hus.py.
+kommer upp på takfallet 2NV nära dalen DB2 och blir därför hög över taket. Där står den i en fyrkantig inklädnad av
+takets plåt, 560 × 560, minst 100 mm från rändalen (som går 300 mm ut från dallinjen), med avtäckning och mynningen
+strax över den. Hålen genom innertaket, isoleringen och taket skärs i hus.py.
 
 Förbränningsluften utifrån (Rais AirSystem, Ø100 under insatsen) är inte dragen (#145).
 """
@@ -47,12 +42,10 @@ from trebodar import skelett as S
 from trebodar.byggdelar import taklager as L
 from trebodar.byggdelar.ror import ror
 from trebodar.hus.invandigt.skikt import SKIVOR_T, innertak_vid, upp_till_taket
-from trebodar.hus.rum import KAMIN_HORN, KAMIN_LAGE, KAMIN_MATT, kamin_plan
+from trebodar.hus.rum import KAMIN_HORN, KAMIN_MATT, kamin_plan
 from trebodar.hus.stomme.prefab.takbalkar.takbalkar import FALT
 from trebodar.material import GLAS, KALCIUMSILIKAT, KALKPUTS, KAMIN, LATTBETONG, ROSTFRITT, TAKPLAT
 
-LAGE = KAMIN_LAGE
-GLASSIDA = {"A": "höger", "B": "vänster"}[LAGE]           # sidoglaset sett framifrån
 # insatsen (Rais 600:2, installationsmanualen)
 KROPP = (699.0, 392.0, 610.0)               # bredd, djup bakom ramen, höjd
 RAM = (705.0, 627.0, 10.0)                  # frontram: bredd, höjd, tjocklek (bredden antagen)
@@ -108,7 +101,6 @@ def _upp(p0: float, p1: float, q0: float, q1: float, z0: float = 0.0) -> Form:
 
 X_SK, Y_SK = _xy(P_MITT, DJUP - STOS_FRAN_FRONT)             # rökstosen och skorstenen rakt upp
 DAL = S.BALKAR["DB2"]
-MED_KLADSEL = X_SK + KLADSEL / 2 + KLADSEL_FRI <= DAL.x - RANDAL
 
 assert abs(KAMIN_HORN[0] - (S.INNERVAGGAR["2B"].origo[0] - S.INNERVAGGAR["2B"].tjocklek - SKIVOR_T)) < 0.5, \
     "hörnet i 2B:s gips mot allrummet"
@@ -116,8 +108,8 @@ assert abs(KAMIN_HORN[1] - (S.INNERVAGGAR["2C"].origo[1] + S.INNERVAGGAR["2C"].t
     "hörnet i 2C:s gips mot allrummet"
 assert SIDA_FRI >= 350.0, "Rais: brännbart vid dörrens sida minst 350"
 assert abs(DJUP - (BAK + LUFT_BAK + KROPP[1] + RAM[2])) < 0.5, "skorstenen så grund som insatsen tillåter"
-assert KAMIN_HORN[1] + (BREDD if LAGE == "B" else DJUP) < S.INNERVAGGAR["2B"].origo[1] + S.INNERVAGGAR["2B"].langd, \
-    "skorstenen slutar före 2B:s ände"
+assert KAMIN_HORN[1] + DJUP < S.INNERVAGGAR["2B"].origo[1] + S.INNERVAGGAR["2B"].langd, "skorstenen slutar före 2B:s ände"
+assert X_SK + KLADSEL / 2 + KLADSEL_FRI <= DAL.x - RANDAL, "inklädnaden går fri från rändalen"
 _R = SKORSTEN_D / 2 + FRI
 assert all(Y_SK + _R <= y or y + S.TAKBALK_B <= Y_SK - _R for y in FALT["2NV"].y), "50 mm från skorstenen till takbalkarna"
 assert Y_SK - _R >= S.INNERVAGGAR["2C"].origo[1] + S.INNERVAGGAR["2C"].tjocklek, "50 mm till takstolen 2C"
@@ -147,8 +139,8 @@ def _z_kladsel() -> float:
 
 
 def skorstenens_lada() -> tuple[float, float, float, float]:
-    """Det som står på taket i plan (inklädnaden, eller skorstenen med kragen): x0, y0, x1, y1."""
-    r = KLADSEL / 2 if MED_KLADSEL else SKORSTEN_D / 2 + FRI
+    """Inklädnaden på taket i plan: x0, y0, x1, y1."""
+    r = KLADSEL / 2
     return X_SK - r, Y_SK - r, X_SK + r, Y_SK + r
 
 
@@ -171,20 +163,18 @@ Hal = tuple[Form, tuple[float, float, float, float, float, float], tuple[str, ..
 
 
 def genomforingar() -> list[Hal]:
-    """Hålen för skorstenen genom innertaket, isoleringen och taket (med avståndet FRI till brännbart) och, där
-    inklädnaden står, i takplåten och falsarna (plåten viks upp mot den): verktyget, dess låda och montagen det skär
+    """Hålen för skorstenen genom innertaket, isoleringen och taket (med avståndet FRI till brännbart) och för
+    inklädnaden i takplåten och falsarna (plåten viks upp mot den): verktyget, dess låda och montagen det skär
     (hus.py)."""
     r = SKORSTEN_D / 2 + FRI
     z0 = min(innertak_vid(X_SK + dx, Y_SK) for dx in (-r, r)) - 2.0
     z1 = _z_mynning() + 60.0
-    ut: list[Hal] = [(cylinder(r, z1 - z0, (X_SK, Y_SK, z0)), (X_SK - r, Y_SK - r, z0, X_SK + r, Y_SK + r, z1),
-                      ("Tak", "Isolering", "Invändigt"))]
-    if MED_KLADSEL:
-        x0, y0, x1, y1 = skorstenens_lada()
-        zk = _z_kladsel()
-        ut.append((_over_taket(x0, y0, x1, y1, zk, L.PLAT[0]),
-                   (x0, y0, min(_z_skikt(x0, L.PLAT[0]), _z_skikt(x1, L.PLAT[0])) - 5.0, x1, y1, zk), ("Tak",)))
-    return ut
+    x0, y0, x1, y1 = skorstenens_lada()
+    zk = _z_kladsel()
+    return [(cylinder(r, z1 - z0, (X_SK, Y_SK, z0)), (X_SK - r, Y_SK - r, z0, X_SK + r, Y_SK + r, z1),
+             ("Tak", "Isolering", "Invändigt")),
+            (_over_taket(x0, y0, x1, y1, zk, L.PLAT[0]),
+             (x0, y0, min(_z_skikt(x0, L.PLAT[0]), _z_skikt(x1, L.PLAT[0])) - 5.0, x1, y1, zk), ("Tak",))]
 
 
 def _halet() -> Form:
@@ -247,7 +237,7 @@ def _insatsen(m: Montage) -> None:
     sidoglas = _lada(p1 - VAGG_T, p1, q1 - fran - langd, q1 - fran, ga, gb)
     kropp: Form = (_lada(p0, p1, q0, q1, z0, z0 + h)
                    - _lada(p0 + VAGG_T, p1 - VAGG_T, q0 + VAGG_T, q1 + 1.0, z0 + VAGG_T, z0 + h - VAGG_T) - sidoglas)
-    namn = f"Rais 600:2 (glas framtill och på {GLASSIDA} sida)"
+    namn = "Rais 600:2 (glas framtill och på höger sida)"
     m.lagg(Del("Kamininsats Rais 600:2, kropp", kropp, KAMIN, artikel=namn, produkt="KAMIN"), Placering(), "KM-INSATS")
     rb, rh, _ = RAM
     g0, g1 = SIDA_FRI + RAM_SLUTEN, BREDD - RAM_HORN
@@ -258,9 +248,9 @@ def _insatsen(m: Montage) -> None:
 
 
 def montage() -> Montage:
-    m = Montage("Kamin", beskrivning=f"Rais 600:2 i en murad, putsad och kalkad skorsten i allrummets hörn mellan 2C "
-                                     f"och 2B, från golvet till innertaket, med isolerad skorsten rakt upp genom "
-                                     f"taket (läge {LAGE}, #145)")
+    m = Montage("Kamin", beskrivning="Rais 600:2 i en murad, putsad och kalkad skorsten i allrummets hörn mellan 2C "
+                                     "och 2B, från golvet till innertaket, med isolerad skorsten rakt upp genom "
+                                     "taket (#145)")
     _insatsen(m)
     _skorstenen(m)
     # rökstosen och den isolerade skorstenen från stosen
@@ -278,17 +268,16 @@ def montage() -> Montage:
     k = (_z_tak(X_SK + 100.0) - _z_tak(X_SK)) / 100.0                   # takets lutning
     krage = Kapad(ror((X_SK, Y_SK, za), (X_SK, Y_SK, zb), 2 * r, FRI), (X_SK, Y_SK, _z_tak(X_SK) - 40.0), (k, 0.0, -1.0))
     m.lagg(Del("Takgenomföring, krage", krage, ROSTFRITT), Placering(), "KM-KRAGE")      # från 40 under takets yta
-    if MED_KLADSEL:
-        # inklädnaden över taket: plåt på obrännbar stomme, från underlagspappen (plåten viks upp mot den) till
-        # avtäckningen
-        x0, y0, x1, y1 = skorstenens_lada()
-        zk = _z_kladsel()
-        t_pl = L.PLAT_T
-        skal = (_over_taket(x0, y0, x1, y1, zk, L.PLAT[0])
-                - _over_taket(x0 + t_pl, y0 + t_pl, x1 - t_pl, y1 - t_pl, zk + 1.0, L.PLAT[0] - 50.0))
-        m.lagg(Del(f"Skorstenens inklädnad {KLADSEL:g}×{KLADSEL:g}, bandplåt som taket på obrännbar stomme", skal,
-                   TAKPLAT, produkt="SKORSTEN"), Placering(), "KM-KLADSEL")
-        krona = (box(x0 - KRONA_UT, x1 + KRONA_UT, y0 - KRONA_UT, y1 + KRONA_UT, zk, zk + KRONA_T)
-                 - cylinder(SKORSTEN_D / 2, KRONA_T + 2.0, (X_SK, Y_SK, zk - 1.0)))
-        m.lagg(Del("Skorstenens avtäckning, plåt med fall utåt", krona, TAKPLAT), Placering(), "KM-KRONA")
+    # inklädnaden över taket: plåt på obrännbar stomme, från underlagspappen (plåten viks upp mot den) till
+    # avtäckningen
+    x0, y0, x1, y1 = skorstenens_lada()
+    zk = _z_kladsel()
+    t_pl = L.PLAT_T
+    skal = (_over_taket(x0, y0, x1, y1, zk, L.PLAT[0])
+            - _over_taket(x0 + t_pl, y0 + t_pl, x1 - t_pl, y1 - t_pl, zk + 1.0, L.PLAT[0] - 50.0))
+    m.lagg(Del(f"Skorstenens inklädnad {KLADSEL:g}×{KLADSEL:g}, bandplåt som taket på obrännbar stomme", skal,
+               TAKPLAT, produkt="SKORSTEN"), Placering(), "KM-KLADSEL")
+    krona = (box(x0 - KRONA_UT, x1 + KRONA_UT, y0 - KRONA_UT, y1 + KRONA_UT, zk, zk + KRONA_T)
+             - cylinder(SKORSTEN_D / 2, KRONA_T + 2.0, (X_SK, Y_SK, zk - 1.0)))
+    m.lagg(Del("Skorstenens avtäckning, plåt med fall utåt", krona, TAKPLAT), Placering(), "KM-KRONA")
     return m

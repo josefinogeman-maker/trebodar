@@ -6,8 +6,8 @@ på varje långsida, med sitsen 450 hög och 100 in under bordet. Bordet och sto
 
 Fåtöljerna (Mathsson Mi 473 Eva hög, flätad linnegjord, mathsson.se): 600 bred, 740 djup och 1 100 hög, sitsen 340;
 ram av betsad björk och böjlimmad ek (brun), sits och rygg av naturell sadelgjord av lin, utan huvudkudde. De står
-vända mot kaminen i allrummets hörn, väster om den mellan väggen 2C och matbordet (rum.KAMIN_LAGE: framför
-sidoglaset i läge A och framför fronten i läge B), minst 950 från glasen (Rais 600:2: möbler minst 950 framför dörren och från sidoglaset).
+vända mot kaminen i allrummets hörn, väster om den mellan väggen 2C och matbordet, framför sidoglaset, minst 950
+från glasen (Rais 600:2: möbler minst 950 framför dörren och från sidoglaset).
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from modellering import Del, Form, Material, Montage, Placering, box, prisma
 from trebodar import skelett as S
 from trebodar.hus.installationer.el.rum.allrum import PH5_X, PH5_Y
 from trebodar.hus.kamin import kamin
-from trebodar.hus.rum import KAMIN_LAGE, kamin_plan
+from trebodar.hus.rum import kamin_plan
 from trebodar.material import ASK, EVA_RAM, LINNEGJORD
 
 # bordet och stolarna
@@ -38,8 +38,7 @@ SITS = [(40.0, 420.0), (330.0, 340.0), (600.0, 560.0), (700.0, 1090.0)]         
 ARM_T, ARM_H, SIDA_T, SIDA_H, GJORD_T = 30.0, 36.0, 30.0, 50.0, 6.0
 GLAS_FRI = 950.0
 # fåtöljernas mitt (x, y) och riktningen de är vända åt (grader från +x, moturs)
-EVA_LAGEN = {"A": ((6800.0, 6650.0, -5.0), (7300.0, 7550.0, -45.0)),
-             "B": ((7450.0, 6500.0, 5.0), (7450.0, 7450.0, -10.0))}[KAMIN_LAGE]
+EVA_LAGEN = ((6800.0, 6650.0, -5.0), (7300.0, 7550.0, -45.0))
 
 
 def _bordet(m: Montage) -> None:

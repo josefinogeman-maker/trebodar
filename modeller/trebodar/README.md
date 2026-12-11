@@ -99,13 +99,13 @@ beskrivning, eller flyttas till underlaget den hör till.
 | Kökets inbyggnad (kyl, frys, skafferi) | lägena, öppningarna och luckan i `hus/invandigt/lattvaggar.py` (`K_…`), stommen, skikten, förrådet och smygarna i `kokets_inbyggnad.py`; vitvarorna, skåpen, fronterna och skafferiet i `hus/inredning/kok.py` |
 | En innervägg eller ett dörrhål i källaren | `hus/invandigt/kallarens_innervaggar.py` (`VAGGAR`, `DORRHAL`); reglarna, gipsen och urtagen vid rören följer med |
 | Badrummet | `hus/rum.py` (`BADRUM`): väggarnas skikt mot badrummet blir våtrumsskikt och innertaket panel; `hus/badrum.py`: inredningens lägen (bänken, tvättstället, badkaret, WC:n, duschen, skåpet, spegeln, handdukstorken) och golvets fall; inredningen, golvet, tappvattnet, avloppet och elen följer med |
-| Kaminen och skorstenen | `hus/rum.py` (hörnet, måtten och läget A eller B, miljövariabeln `TREBODAR_KAMIN`) och `hus/kamin/kamin.py` (insatsens mått, uppbyggnaden, skorstenen); hålet i taket, isoleringen och innertaket skärs med `byggdelar/genomforing.py` |
+| Kaminen och skorstenen | `hus/rum.py` (hörnet och måtten i plan) och `hus/kamin/kamin.py` (insatsens mått, uppbyggnaden, skorstenen); hålet i taket, isoleringen och innertaket skärs med `byggdelar/genomforing.py` |
 | Trappan | `hus/trappa/trappa.py` (steg och vangstycken; läget följer trapphålet i `skelett.py`) |
 | Takets uppbyggnad | `byggdelar/taklager.py` (skiktens tjocklek) och `hus/tak/tak.py` (ströläktens delning, uppehåll vid fönstren, plåtens banor och falsar) |
 | Takfallens utbredning, takfoten och dalarnas ändar | `hus/tak/takytor.py` (`REGIONER`); taket, takkanterna, dalarna och innertaket följer med |
 | Takkanterna och dalarna | `hus/tak/takkanter.py` (takfotsplåt, rännor, stuprör, vindskivor) och `hus/tak/dalar.py` (kilar, rändal, ändlådor) |
 | Taksäkerheten | `hus/tak/taksakerhet.py`: glidskyddet för lös stege vid skorstenens takfall (och en takstege från dalen när skorstenen står högre upp på taket) och snörasskydden över ytterdörrarna, på falsfästen (#125) |
-| Skorstenen över taket | `hus/kamin/kamin.py`: mynningen 800 över mittre nocken; fyrkantig inklädnad 560 × 560 av takets plåt kring den runda skorstenen i läge A, rund med krage i läge B (för nära dalen) |
+| Skorstenen över taket | `hus/kamin/kamin.py`: mynningen 800 över mittre nocken; fyrkantig inklädnad 560 × 560 av takets plåt kring den runda skorstenen, minst 100 mm från rändalen |
 | De invändiga skikten | `hus/invandigt/skikt.py` (uppbyggnaden), `innertak.py`, `vagginsida.py` (ytterväggarnas insida och hörnen), `vaggar.py` (innerväggarna), `kallare.py` (källarväggarnas gips) och `kallarens_innervaggar.py` (källarens lätta väggar) |
 | Fasadens uppbyggnad, panelens eller fönstrens kulör | `hus/fasad/fasad.py` (uppbyggnaden) och `material.py` (`PANEL` och `ALUMINIUM` per huskropp; kulör, brädbredd, kvistar, skruvar) |
 | Marken vid fasaden (panelens underkant) | `hus/fasad/markniva.py` (`MARKNIVA` per vägg, ur den byggda modellen med `verktyg/modellanalys/marknivaer.py`; körs om när marken ändras) |
@@ -264,7 +264,7 @@ handlingarnas källfiler har dem (K-03).
   vattenlåsen; ID1-TROSKEL tröskeln.
 - **Trappan**: TR-V1, TR-V2 vangstyckena, TR-S01 … TR-S10 stegen nerifrån. **Kaminen**: KM-INSATS, KM-RAM, KM-GLAS,
   KM-GLAS-SIDA, KM-MUR-F och KM-SIDA-F (den fria sidan), KM-SIDA-V (mot sidoväggen), KM-BAK, KM-FRONT, KM-PUTS,
-  KM-PLAT, KM-STOD1–2, KM-STOS, KM-SKORSTEN, KM-HUV, KM-KRAGE, KM-KLADSEL och KM-KRONA (inklädnaden, läge A).
+  KM-PLAT, KM-STOD1–2, KM-STOS, KM-SKORSTEN, KM-HUV, KM-KRAGE, KM-KLADSEL och KM-KRONA (inklädnaden).
 - **Bottenplattan** (K-06, L400): BP-B betongen, BP-KB kantbalken, BP-IB balkarna under innerväggarna, BP-PL-P1
   plinten under röret P1 osv., BP-FAS betongen i L-elementens fas, BP-L L-elementen, BP-C1 cellplastens undre lager
   (S200 100 i hela ytan, lika tjockt som L-elementens fot, också under balkar och plintar), BP-CS dess del i S300 (hörnet
@@ -469,13 +469,12 @@ Skillnaderna mot Onshape-modellen som modellen först byggdes efter är dessa:
   fasad.
 - **Trappan** till källaren är brant (45°, 11 steghöjder) och ryms i trapphålet, med fri höjd över hela trappan
   (K-05 räknar med trappans last på trapphålets östra kortsida).
-- **Kaminen** (hus/kamin/kamin.py, ärende #145; inte som planritning 201): Rais 600:2 med glas framtill och på en
-  sida i en murad, putsad och kalkad skorsten i allrummets hörn mellan väggarna 2C och 2B, från golvet till
-  innertaket, med skivor av kalciumsilikat mot väggarna och i fronten och konvektionsöppningar i den fria sidan. Två
-  lägen att jämföra, valda med miljövariabeln `TREBODAR_KAMIN`: A (förvalt) med fronten mot rummet och B med fronten
-  längs 2C; webbplatsen visar A i `modell/` och B i `alternativ/kamin-b/modell/`. Den isolerade skorstenen Ø150/Ø250
-  går rakt upp från stosen genom taket mellan takbalkarna, minst 50 mm från allt brännbart, till 800 mm över mittre
-  nocken; den kommer upp nära dalen DB2 och står därför högt över taket. Förbränningsluften är inte dragen (#145).
+- **Kaminen** (hus/kamin/kamin.py, ärende #145; inte som planritning 201): Rais 600:2 med glas framtill och på
+  höger sida i en murad, putsad och kalkad skorsten i allrummets hörn mellan väggarna 2C och 2B, från golvet till
+  innertaket, med baksidan mot 2C och fronten mot rummet, skivor av kalciumsilikat mot väggarna och i fronten och
+  konvektionsöppningar i den fria sidan. Den isolerade skorstenen Ø150/Ø250 går rakt upp från stosen genom taket
+  mellan takbalkarna, minst 50 mm från allt brännbart, till 800 mm över mittre nocken; den kommer upp nära dalen DB2
+  och står därför högt över taket, i en fyrkantig inklädnad av takets plåt. Förbränningsluften är inte dragen (#145).
   Måtten och avstånden står i modulens beskrivning.
 - **Fasadstenen** enligt AR-01: enskilda stenar i 400 mm skift med slumpade längder 600–1 200, fog 10, hörnstenar 400
   och 200 i varannat skift och kluven framsida 30–50 mm, med fogbruk och armeringsbruk; utbredningen som i
