@@ -1,0 +1,135 @@
+# Round 2 (2026-12-09). Wide grid: old columns = WUFI screenshot "Isover Vario Xtra Safe" (Eriksson 2017), log-interpolated at new grid rows 5/15/71.5/86.5. New columns: dibt* = DIBt design curve (linear interpolation between the 3 approved points, horizontal beyond; rule of abZ section 3.1); others = log-linear interpolation between digitised/measured points, blank outside the measured range. Exact source points are listed in the long block below.
+mean_RH_percent,mu_digitised,sd_m_assuming_1mm,sd_m_scaled_to_25m_max,data_type,source,dibt872_xtrasafe_init_sd_m_designcurve,dibt872_xtrasafe_aged_sd_m_designcurve,dibt871_kmduplexuv_init_sd_m_designcurve,dibt871_kmduplexuv_aged_sd_m_designcurve,dibt853_intello_init_sd_m_designcurve,dibt853_intello_aged_sd_m_designcurve,dibt852_dbplus_init_sd_m_designcurve,dibt852_dbplus_aged_sd_m_designcurve,isover_se_kmduplex_chart_sd_m_interp,kuenzel2001_pa_film_sd_m_interp,ibp1995_pa_50um_sd_m_interp,patent_pa666evoh_50um_sd_m_interp,patent_vario_pa6_50um_sd_m_interp,proclima_intello_graph_sd_m_interp,certainteed_membrain_schematic_sd_m_interp
+0,28400.0,28.4,25.0,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),23.0,28.0,4.0,5.4,34.0,55.0,4.9,2.8,,,,,,,
+5,28400.0,28.4,25.0,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),23.0,28.0,4.0,5.4,34.0,55.0,4.9,2.8,,,,,,,
+10,28400.0,28.4,25.0,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),23.0,28.0,4.0,5.4,34.0,55.0,4.9,2.8,,,,,,,
+15,28400.0,28.4,25.0,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),23.0,28.0,4.0,5.4,34.0,55.0,4.9,2.8,4.3,,,37.694,3.841,,
+20,28400.0,28.4,25.0,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),23.0,28.0,4.0,5.4,34.0,55.0,4.9,2.8,3.88,4.68,,24.439,3.735,,
+25,28400.0,28.4,25.0,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),23.0,28.0,4.0,5.4,34.0,55.0,4.9,2.8,3.5,4.625,,15.038,3.234,,
+30,26950.0,26.95,23.724,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),20.613,25.161,3.627,4.911,30.527,49.301,4.567,2.649,3.17,4.431,4.82,10.685,2.797,,
+35,25570.0,25.57,22.509,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),18.226,22.323,3.254,4.422,27.054,43.602,4.233,2.499,2.9,4.195,4.601,8.558,2.455,,
+40,24260.0,24.26,21.356,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),15.839,19.484,2.881,3.932,23.581,37.903,3.9,2.348,2.58,3.971,4.391,6.854,2.29,,2.78
+45,18690.0,18.69,16.452,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),13.452,16.645,2.508,3.443,20.108,32.204,3.567,2.198,2.28,3.151,3.456,5.49,1.831,,1.83
+50,12270.0,12.27,10.801,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),11.065,13.806,2.134,2.954,16.634,26.505,3.233,2.047,1.97,2.335,2.505,4.397,1.659,,1.26
+55,6880.0,6.88,6.056,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),8.677,10.968,1.761,2.465,13.161,20.806,2.9,1.897,1.66,1.73,1.815,3.64,1.606,,0.92
+60,5890.0,5.89,5.185,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),6.29,8.129,1.388,1.975,9.688,15.108,2.567,1.746,1.4,1.282,1.316,3.237,1.305,,0.68
+65,3740.0,3.74,3.292,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),3.903,5.29,1.015,1.486,6.215,9.409,2.233,1.596,1.12,0.861,0.869,2.942,0.783,3.617,0.51
+70,1500.0,1.5,1.32,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),1.516,2.452,0.642,0.997,2.742,3.71,1.9,1.445,0.83,0.528,0.524,0.693,0.422,2.38,0.39
+71.5,1320.0,1.32,1.162,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),0.8,1.6,0.53,0.85,1.7,2.0,1.8,1.4,0.757,0.456,0.45,0.339,0.35,2.105,0.36
+75,980.0,0.98,0.863,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),0.679,1.35,0.453,0.743,1.435,1.678,1.545,1.211,0.61,0.342,,0.229,,1.558,0.3
+80,660.0,0.66,0.581,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),0.505,0.994,0.343,0.589,1.057,1.219,1.18,0.941,0.52,0.227,,0.201,,0.94,0.23
+85,170.0,0.17,0.15,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),0.332,0.637,0.233,0.436,0.678,0.759,0.815,0.67,0.52,0.151,,0.14,,0.463,0.17
+86.5,110.0,0.113,0.099,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),0.28,0.53,0.2,0.39,0.565,0.622,0.705,0.589,0.508,0.133,,0.126,,0.349,0.157
+90,40.0,0.043,0.038,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),0.28,0.53,0.2,0.39,0.3,0.3,0.45,0.4,0.48,0.1,,,,0.15,0.13
+95,40.0,0.04,0.035,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),0.28,0.53,0.2,0.39,0.3,0.3,0.45,0.4,,,,,,0.065,
+100,40.0,0.04,0.035,read from graph (WUFI screenshot); sd columns are derived,Eriksson 2017 Lund TVBH-5097 Fig.3 (WUFI 'Isover Vario Xtra Safe'),0.28,0.53,0.2,0.39,0.3,0.3,0.45,0.4,,,,,,0.04,
+
+# official anchor points (round 1)
+low RH (unspecified),27000,25.0,25.0,official (Isover SE produktblad 2024-05; mu from byggkatalogen),"Zv ~800e3 s/m, sd ~25 m"
+high RH (unspecified),40,0.3,0.3,official (Isover SE produktblad 2024-05),"Zv ~12e3 s/m, sd ~0.3 m; mu 40 at high RH per byggkatalogen"
+
+# exact source points (long format)
+series,product,thickness,mean_RH_percent,sd_m,data_type,uncertainty,source
+dibt872_xtrasafe_init,Isover Vario XtraSafe,0.23 mm,25,23.0,"official approval, initial value (Ausgangswert), EN ISO 12572 23 C cups 0/50, 50/93, 80/93",+-20 % (+-40 % at wet point) tolerance,DIBt abZ Z-9.1-872 (16.02.2018; 09.08.2018; 26.04.2023)
+dibt872_xtrasafe_init,Isover Vario XtraSafe,0.23 mm,71.5,0.8,"official approval, initial value (Ausgangswert), EN ISO 12572 23 C cups 0/50, 50/93, 80/93",+-20 % (+-40 % at wet point) tolerance,DIBt abZ Z-9.1-872 (16.02.2018; 09.08.2018; 26.04.2023)
+dibt872_xtrasafe_init,Isover Vario XtraSafe,0.23 mm,86.5,0.28,"official approval, initial value (Ausgangswert), EN ISO 12572 23 C cups 0/50, 50/93, 80/93",+-20 % (+-40 % at wet point) tolerance,DIBt abZ Z-9.1-872 (16.02.2018; 09.08.2018; 26.04.2023)
+dibt872_xtrasafe_aged,Isover Vario XtraSafe,0.23 mm,25,28.0,"official approval, aged value (Alterungswert)",+-20 % / +-40 %,DIBt abZ Z-9.1-872
+dibt872_xtrasafe_aged,Isover Vario XtraSafe,0.23 mm,71.5,1.6,"official approval, aged value (Alterungswert)",+-20 % / +-40 %,DIBt abZ Z-9.1-872
+dibt872_xtrasafe_aged,Isover Vario XtraSafe,0.23 mm,86.5,0.53,"official approval, aged value (Alterungswert)",+-20 % / +-40 %,DIBt abZ Z-9.1-872
+dibt871_kmduplexuv_init,Isover Vario KM Duplex UV,0.20 mm,25,4.0,"official approval, initial value",+-20 % / +-40 %,DIBt abZ Z-9.1-871 (16.02.2018; 09.08.2018; 17.02.2023)
+dibt871_kmduplexuv_init,Isover Vario KM Duplex UV,0.20 mm,71.5,0.53,"official approval, initial value",+-20 % / +-40 %,DIBt abZ Z-9.1-871 (16.02.2018; 09.08.2018; 17.02.2023)
+dibt871_kmduplexuv_init,Isover Vario KM Duplex UV,0.20 mm,86.5,0.2,"official approval, initial value",+-20 % / +-40 %,DIBt abZ Z-9.1-871 (16.02.2018; 09.08.2018; 17.02.2023)
+dibt871_kmduplexuv_aged,Isover Vario KM Duplex UV,0.20 mm,25,5.4,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-871
+dibt871_kmduplexuv_aged,Isover Vario KM Duplex UV,0.20 mm,71.5,0.85,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-871
+dibt871_kmduplexuv_aged,Isover Vario KM Duplex UV,0.20 mm,86.5,0.39,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-871
+dibt853_intello_init,pro clima INTELLO / INTELLO PLUS,0.25 / 0.4 mm,25,34.0,"official approval, initial value; cups 0/50, 50/93, 85/95",+-20 % / +-40 %,DIBt abZ Z-9.1-853 (26.01.2016)
+dibt853_intello_init,pro clima INTELLO / INTELLO PLUS,0.25 / 0.4 mm,71.5,1.7,"official approval, initial value; cups 0/50, 50/93, 85/95",+-20 % / +-40 %,DIBt abZ Z-9.1-853 (26.01.2016)
+dibt853_intello_init,pro clima INTELLO / INTELLO PLUS,0.25 / 0.4 mm,90,0.3,"official approval, initial value; cups 0/50, 50/93, 85/95",+-20 % / +-40 %,DIBt abZ Z-9.1-853 (26.01.2016)
+dibt853_intello_aged,pro clima INTELLO / INTELLO PLUS,0.25 / 0.4 mm,25,55.0,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-853
+dibt853_intello_aged,pro clima INTELLO / INTELLO PLUS,0.25 / 0.4 mm,71.5,2.0,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-853
+dibt853_intello_aged,pro clima INTELLO / INTELLO PLUS,0.25 / 0.4 mm,90,0.3,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-853
+dibt852_dbplus_init,pro clima DB+,0.23 mm,25,4.9,"official approval, initial value; cups 0/50, 50/93, 83/97",+-20 % / +-40 %,DIBt abZ Z-9.1-852 (24.07.2015)
+dibt852_dbplus_init,pro clima DB+,0.23 mm,71.5,1.8,"official approval, initial value; cups 0/50, 50/93, 83/97",+-20 % / +-40 %,DIBt abZ Z-9.1-852 (24.07.2015)
+dibt852_dbplus_init,pro clima DB+,0.23 mm,90,0.45,"official approval, initial value; cups 0/50, 50/93, 83/97",+-20 % / +-40 %,DIBt abZ Z-9.1-852 (24.07.2015)
+dibt852_dbplus_aged,pro clima DB+,0.23 mm,25,2.8,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-852
+dibt852_dbplus_aged,pro clima DB+,0.23 mm,71.5,1.4,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-852
+dibt852_dbplus_aged,pro clima DB+,0.23 mm,90,0.4,"official approval, aged value",+-20 % / +-40 %,DIBt abZ Z-9.1-852
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,15,4.3,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,20,3.88,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,25,3.5,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,30,3.17,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,35,2.9,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,40,2.58,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,45,2.28,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,50,1.97,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,55,1.66,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,60,1.4,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,65,1.12,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,70,0.83,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,75,0.61,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,80,0.52,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,85,0.52,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+isover_se_kmduplex_chart,Isover Vario KM Duplex UV,0.22 mm,90,0.48,"graph-read, Isover SE brochure Z(RH) chart (linear Z axis); sd = Z x 25e-6 m",+-0.05 m (+-2000 s/m) and +-1 % RH,"Isover SE ""System for lufttatning"" (2012), reproduced in Georgsdottir 2012 Fig.10"
+kuenzel2001_pa_film,PA-based variable retarder (Vario KM),not stated,16.4,4.72,"graph-read markers, lab, 23 C","+-0.05 m, +-0.5 % RH (90 % point +-0.05 m)","Kuenzel 2001, Fraunhofer publica, Bild 3"
+kuenzel2001_pa_film,PA-based variable retarder (Vario KM),not stated,26.4,4.61,"graph-read markers, lab, 23 C","+-0.05 m, +-0.5 % RH (90 % point +-0.05 m)","Kuenzel 2001, Fraunhofer publica, Bild 3"
+kuenzel2001_pa_film,PA-based variable retarder (Vario KM),not stated,41.4,3.91,"graph-read markers, lab, 23 C","+-0.05 m, +-0.5 % RH (90 % point +-0.05 m)","Kuenzel 2001, Fraunhofer publica, Bild 3"
+kuenzel2001_pa_film,PA-based variable retarder (Vario KM),not stated,62.4,1.11,"graph-read markers, lab, 23 C","+-0.05 m, +-0.5 % RH (90 % point +-0.05 m)","Kuenzel 2001, Fraunhofer publica, Bild 3"
+kuenzel2001_pa_film,PA-based variable retarder (Vario KM),not stated,71.4,0.46,"graph-read markers, lab, 23 C","+-0.05 m, +-0.5 % RH (90 % point +-0.05 m)","Kuenzel 2001, Fraunhofer publica, Bild 3"
+kuenzel2001_pa_film,PA-based variable retarder (Vario KM),not stated,90.0,0.1,"graph-read markers, lab, 23 C","+-0.05 m, +-0.5 % RH (90 % point +-0.05 m)","Kuenzel 2001, Fraunhofer publica, Bild 3"
+ibp1995_pa_50um,PA film (prototype of Vario KM),50 um film,26.5,4.98,"graph-read markers, DIN 52615 cups 3/50, 33/50, 50/75, 50/93",+-0.1 m,IBP-Mitteilung 268 (1995) Bild 1
+ibp1995_pa_50um,PA film (prototype of Vario KM),50 um film,41.5,4.33,"graph-read markers, DIN 52615 cups 3/50, 33/50, 50/75, 50/93",+-0.1 m,IBP-Mitteilung 268 (1995) Bild 1
+ibp1995_pa_50um,PA film (prototype of Vario KM),50 um film,62.5,1.12,"graph-read markers, DIN 52615 cups 3/50, 33/50, 50/75, 50/93",+-0.1 m,IBP-Mitteilung 268 (1995) Bild 1
+ibp1995_pa_50um,PA film (prototype of Vario KM),50 um film,71.5,0.45,"graph-read markers, DIN 52615 cups 3/50, 33/50, 50/75, 50/93",+-0.1 m,IBP-Mitteilung 268 (1995) Bild 1
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,14.2,40.4,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,20.7,23.0,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,27.2,12.1,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,52.3,3.97,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,57.3,3.38,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,62.5,3.11,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,63.7,3.06,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,67.1,2.76,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,71.9,0.28,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,74.9,0.23,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,80.1,0.2,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_pa666evoh_50um,Saint-Gobain PA666/EVOH 70/30 blend film,50 um,89.7,0.1,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,14.1,3.86,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,20.7,3.72,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,27.3,3.0,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,36.2,2.38,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,41.3,2.26,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,46.3,1.7,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,57.5,1.58,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,59.9,1.32,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,62.5,0.99,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,63.7,0.92,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+patent_vario_pa6_50um,Isover Vario (PA6 homopolymer) film,50 um,74.9,0.23,"graph-read markers, EN ISO 12572","+-5 % in sd, +-0.5 % RH","US 9,719,246 B2 Fig.2"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,62,4.86,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,64,3.94,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,66,3.32,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,70,2.38,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,72,2.02,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,74,1.71,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,76,1.42,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,78,1.17,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,80,0.94,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,82,0.73,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,84,0.55,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,86,0.39,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,88,0.25,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,90,0.15,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,92,0.09,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,94,0.07,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,96,0.06,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,98,0.05,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+proclima_intello_graph,pro clima INTELLO / INTELLO PLUS,0.25 mm,100,0.04,graph-read marketing chart (linear axes),+-0.15 m (line width),"pro clima ""System INTELLO"" brochure (2016) p.7"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,40,2.78,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,45,1.83,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,50,1.26,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,55,0.92,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,60,0.68,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,65,0.51,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,70,0.39,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,75,0.3,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,80,0.23,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,85,0.17,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
+certainteed_membrain_schematic,CertainTeed MemBrain,2 mil (~50 um) nylon,90,0.13,"graph-read SCHEMATIC marketing chart; x = ""wall cavity humidity"", perm -> sd = 3.41/perm",low confidence; +-0.3 perm,"CertainTeed ""MemBrain Technical Notes"" p.13"
