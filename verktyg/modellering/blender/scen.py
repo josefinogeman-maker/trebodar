@@ -39,18 +39,34 @@ KVALITET = {
 
 # ------------------------------------------------------------------ rendering
 
+GPU_TYPER = ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI")   # i den ordningen: macOS, NVIDIA (OptiX före CUDA), AMD, Intel
+
+
+def gpu(sc: bpy.types.Scene) -> str:
+    """Rendera på grafikprocessorn: den första typen i GPU_TYPER som den här Blender har och som har en grafikprocessor
+    (Metal på macOS, OptiX eller CUDA med NVIDIA på Linux och Windows), annars på processorn. Ger enheten i klartext."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for typ in GPU_TYPER:
+        try:
+            prefs.compute_device_type = typ
+        except TypeError:                    # typen finns inte i den här Blender (t.ex. METAL utanför macOS)
+            continue
+        prefs.get_devices()
+        valda = [d for d in prefs.devices if d.type == typ]
+        if valda:
+            for d in prefs.devices:
+                d.use = d.type == typ        # bara grafikprocessorn: med processorn bredvid går det långsammare
+            sc.cycles.device = "GPU"
+            return f"{typ}: {', '.join(d.name for d in valda)}"
+    prefs.compute_device_type = "NONE"
+    sc.cycles.device = "CPU"
+    return "CPU (ingen grafikprocessor)"
+
+
 def cycles(sc: bpy.types.Scene, kvalitet: dict[str, float], hojd_bredd: float = 9 / 16) -> None:
     sc.render.engine = "CYCLES"
     c = sc.cycles
-    try:
-        prefs = bpy.context.preferences.addons["cycles"].preferences
-        prefs.compute_device_type = "METAL"
-        prefs.get_devices()
-        for d in prefs.devices:
-            d.use = d.type != "CPU"          # bara grafikprocessorn: med processorn bredvid går det långsammare
-        c.device = "GPU"
-    except Exception:
-        pass
+    print(f"ENHET {gpu(sc)}")
     c.samples = int(kvalitet["sampel"])
     c.use_adaptive_sampling = True
     c.adaptive_threshold = float(kvalitet["troskel"])

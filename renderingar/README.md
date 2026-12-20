@@ -84,4 +84,5 @@ Exponeringen och vitbalansen räknas fram ur en snabb förhandsbild per bild, so
 I källaren (I28–I30) är källarens belysning tänd (tändgrupperna i `KALLAREN` i `vyer.py`), eftersom de små fönstren ger för lite ljus.
 
 En bild i 2K och slutlig kvalitet (högst 512 sampel per pixel, brusreducerad) tar omkring en minut att rendera på
-en Mac med Apple M5 Max (Metal), och scenen tar ungefär en minut att bygga, en gång per körning.
+en Mac med Apple M5 Max (Metal) och omkring 3,5 minuter på Linux med NVIDIA RTX 2080 SUPER (OptiX), och scenen tar
+ungefär en minut att bygga, en gång per körning.

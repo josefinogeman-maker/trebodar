@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import importlib
 import math
+import os
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -21,6 +23,12 @@ from .modell import Montage
 
 MODELLMAPP = ROT / "modeller"
 UT = ROT / "modeller" / "trebodar" / "ut"
+BLENDER_MAC = "/Applications/Blender.app/Contents/MacOS/Blender"
+
+
+def blender_standard() -> str:
+    """Blender för renderingen: miljövariabeln BLENDER, annars `blender` i PATH (Linux), annars appen på macOS."""
+    return os.environ.get("BLENDER") or shutil.which("blender") or BLENDER_MAC
 
 
 def ladda(modul: str = "trebodar.trebodar") -> Montage:
@@ -131,7 +139,7 @@ def _blender(rot: Montage, karna: Karna, vyer: dict[str, dict], kvalitet: str, b
     t = time.perf_counter()
     svar = subprocess.run(cmd, capture_output=True, text=True)
     for rad in svar.stdout.splitlines():
-        if rad.startswith(("RENDERAD", "SPARAD", "LJUS", "VITBALANS", "MATYTA")):
+        if rad.startswith(("RENDERAD", "SPARAD", "LJUS", "VITBALANS", "MATYTA", "ENHET")):
             print("  " + rad)
     if svar.returncode:
         print(svar.stdout[-4000:], svar.stderr[-3000:])
@@ -266,7 +274,8 @@ def main(argv: list[str] | None = None) -> None:
     pr.add_argument("--ev", type=float, help="exponering EV100 (annars automatisk ur en förhandsbild)")
     pr.add_argument("--bredd", type=int, help="bredd i pixlar (annars kvalitetens)")
     pr.add_argument("--ut", type=Path, default=UT / "bilder")
-    pr.add_argument("--blender", default="/Applications/Blender.app/Contents/MacOS/Blender")
+    pr.add_argument("--blender", default=blender_standard(),
+                    help="Blender (standard $BLENDER, blender i PATH eller appen på macOS)")
     pr.add_argument("--blend", action="store_true", help="spara scenen som modeller/trebodar/ut/trebodar.blend")
     pr.add_argument("--tand", nargs="*", default=[], metavar="GRUPP[=NIVÅ]",
                     help="tänd elinstallationens tändgrupper, t.ex. AL-T1 AL-T2=0.5 (dimrad till hälften)")
@@ -320,7 +329,8 @@ def main(argv: list[str] | None = None) -> None:
     pp.add_argument("--projekt", type=Path, help="indata.toml med [projekt]: bladens revision och datum (standard: "
                                                  "preliminära, utan revision)")
     pp.add_argument("--ut", type=Path, default=UT / "ljusplan")
-    pp.add_argument("--blender", default="/Applications/Blender.app/Contents/MacOS/Blender")
+    pp.add_argument("--blender", default=blender_standard(),
+                    help="Blender (standard $BLENDER, blender i PATH eller appen på macOS)")
     pe = sub.add_parser("el", help="elinstallationen: kontroll, listor, ritningar och tillverkarnas fotometrifiler")
     pe.add_argument("atgard", choices=("kontroll", "lista", "ritning", "hamta"),
                     help="kontroll: referenser, styrning, armaturernas vinkel, djup och läkt, rörens böjar; "
@@ -409,7 +419,8 @@ def main(argv: list[str] | None = None) -> None:
     pm.add_argument("--sampel", type=int, default=128)
     pm.add_argument("--nara", action="store_true", help="en lucka på nära håll")
     pm.add_argument("--ut", type=Path, default=UT / "bilder")
-    pm.add_argument("--blender", default="/Applications/Blender.app/Contents/MacOS/Blender")
+    pm.add_argument("--blender", default=blender_standard(),
+                    help="Blender (standard $BLENDER, blender i PATH eller appen på macOS)")
     pg = sub.add_parser("omgivning", help="omgivningen ur öppna geodata (OpenStreetMap, höjdmodell) för renderingen")
     pg.add_argument("--hamta", action="store_true",
                     help="ladda ner det som saknas (Overpass API, Terrarium-rutor, Poly Havens tillgångar)")

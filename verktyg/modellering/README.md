@@ -11,7 +11,10 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-Kör sedan allt via `./mod` (använder `.venv`). Rendering kräver Blender (`/Applications/Blender.app`).
+Kör sedan allt via `./mod` (använder `.venv`). Rendering kräver Blender 5: `--blender`, annars miljövariabeln
+`BLENDER`, `blender` i `PATH` (Linux) eller appen på macOS (`/Applications/Blender.app`). Cycles renderar på
+grafikprocessorn om det finns en (`GPU_TYPER` i `blender/scen.py`: Metal, OptiX, CUDA, HIP, oneAPI), annars på
+processorn; enheten skrivs ut (`ENHET`).
 
 ## Kommandon
 
