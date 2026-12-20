@@ -86,7 +86,7 @@ Alla omgivningar kopplas linjärt, så varje del räknas en gång per omgivning 
 - 0,13 m²K/W mot väggar och 0,10 uppåt mot taket;
 - 0,17 nedåt, under bjälklaget och mot källargolvet;
 - 0,04 utvändigt;
-- golvvärmens yta 1/10,8 enligt SS-EN 1264.
+- golvvärmens yta 1/10,8 enligt SS-EN 1264, med trägolvet ovanpå (20 mm, λ 0,13: 0,154) i serie.
 
 Bakom fasadens och takets luftspalter räknas skikten utanför spalten inte. Spalten får då samma ytmotstånd som insidan (0,13 och 0,10).
 

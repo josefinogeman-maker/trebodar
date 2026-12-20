@@ -50,6 +50,7 @@ Rsi_uppat  = 0.10
 Rsi_nedat  = 0.17
 Rse        = 0.04
 R_golvvarme = 0.0926      # 1 / 10,8, golvvärmens yta mot rummet (SS-EN 1264-2)
+R_tragolv   = 0.154       # trägolvet ovanpå golvvärmen: 20 mm, λ 0,13 (K-05 golvvarme.py); i serie med ytan
 # Ventilerad luftspalt bakom fasaden och i taket: skikten utanför spalten räknas inte, och spalten får samma
 # ytmotstånd som insidan (ISO 6946 6.9.4).
 Rse_ventilerad_vagg = 0.13

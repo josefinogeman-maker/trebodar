@@ -257,7 +257,7 @@ def bygg(P, h=None, grov=1.0, bryggor=True):
     # rummet på plan 1 ovanför bjälklaget, innanför väggarnas insida
     rum = _inuti(_forskjut(kontur, -0.135), X2, Y2) & ~th
     m.tom_mask(kol(stomme_ut, 0.0, 1.0), None)
-    m.tom_mask(kol(rum, 0.0, 1.0), "inne", Rs=P["ytmotstand"]["R_golvvarme"], etikett="golv")
+    m.tom_mask(kol(rum, 0.0, 1.0), "inne", Rs=Y["R_golvvarme"] + Y["R_tragolv"], etikett="golv")
     # golvvärmens plan: 150 mm från väggarnas insida och trapphålet
     varm = _inuti(_forskjut(kontur, -0.285), X2, Y2) & ~_inuti(_forskjut(trapp, 0.15), X2, Y2)
     m.tom_mask(kol(varm, z_ror - 0.0021, z_ror + 0.0021), "varme", Rs=0.0, etikett="golvvärme")

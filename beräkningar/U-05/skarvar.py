@@ -143,7 +143,7 @@ def bjalklagskant(P, typ="kallare", detalj=True, vagg_f=0.14, h=None, z_mark=Non
     m.tom("varme", (-L_in - 1, z_ror - 0.002), (x_v, z_ror + 0.002), Rs=0.0, etikett="golvvärme")
     # rummet och väggen ovanför
     if detalj:
-        m.tom("inne", (-L_in - 1, 0.0), (x_in, H_vagg), Rs=P["ytmotstand"]["R_golvvarme"], etikett="golv")
+        m.tom("inne", (-L_in - 1, 0.0), (x_in, H_vagg), Rs=Y["R_golvvarme"] + Y["R_tragolv"], etikett="golv")
         m.tom("inne", (x_in - 2 * h, 0.0 + 2 * h), (x_in, H_vagg), Rs=Y["Rsi_vagrat"], etikett="vägg")
         for n, lam, lam_p, w0, w1 in vagg.skikt:
             a, b = sorted((x_st - w0, x_st - w1))
@@ -156,7 +156,7 @@ def bjalklagskant(P, typ="kallare", detalj=True, vagg_f=0.14, h=None, z_mark=Non
             m.tom("ute", (x_st, -hb), (x_st + 1, 0.0), Rs=Y["Rse_ventilerad_vagg"], etikett="kant ute")
         m.tom(None, (x_in, H_vagg), (x_st + 1, H_vagg + 1))
     else:
-        m.tom("inne", (-L_in - 1, 0.0), (x_in, H_vagg + 1), Rs=P["ytmotstand"]["R_golvvarme"], etikett="golv")
+        m.tom("inne", (-L_in - 1, 0.0), (x_in, H_vagg + 1), Rs=Y["R_golvvarme"] + Y["R_tragolv"], etikett="golv")
         m.tom(None, (x_in, 0.0), (x_st + 1, H_vagg + 1))
         m.tom(None, (0.0, -hb), (x_st + 1, 0.0))
     m.bygg()
