@@ -81,9 +81,9 @@ def _vl45(d: float, h: float, artikel: str, effekt: float, flode: float, lampa: 
 
 
 # VL45 i tre storlekar (Ø175, Ø250, Ø370; höjden med fästet 246, 328 och 448), lampan högst 5,7, 10 och 11 W LED
-VL45_175 = _vl45(175.0, 246.0, "6090238 (Lampmasters)", 4.9, 470.0, "E14 LED 470 lm 2 700 K Ra 90 (ej vald)")
-VL45_250 = _vl45(250.0, 328.0, "ej vald", 7.5, 806.0, "E27 LED 806 lm 2 700 K Ra 90 (ej vald)")
-VL45_370 = _vl45(370.0, 448.0, "ej vald", 10.0, 1055.0, "E27 LED 1 055 lm 2 700 K Ra 90 (ej vald)")
+VL45_175 = _vl45(175.0, 246.0, "6090238 (Lampmasters)", 6.0, 572.0, "E14 LED 572 lm 2 700 K Ra 90 (ej vald)")
+VL45_250 = _vl45(250.0, 328.0, "ej vald", 15.0, 1521.0, "E27 LED 1 521 lm 2 700 K Ra 90 (ej vald)")
+VL45_370 = _vl45(370.0, 448.0, "ej vald", 15.0, 1521.0, "E27 LED 1 521 lm 2 700 K Ra 90 (ej vald)")
 
 # Konsthantverk Stav, råmässing (Johan Carpner): en mässingsstav Ø6 och ett mässingsrör Ø30, höjd 350, sladd 3 m
 # svart textil, E14 LED medföljer (max 10 W, flödet anges inte: antaget 470 lm), "direkt smal" ljusfördelning ut ur

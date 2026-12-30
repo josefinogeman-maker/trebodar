@@ -265,7 +265,7 @@ def oslolampe(x,y,ben,skjerm,tekstmat,rot=0,tekst='RESÖ',tilt=.52):
     r0,r1,h=.082,.13,.255
     Mx=Matrix.Translation((x,y,zt+.02))@Matrix.Rotation(rot,4,'Z')@Matrix.Rotation(tilt,4,'Y')
     s=dreid('ol',[(r0,0),(r1,h),(r1-.003,h),(r0-.003,0)],skjerm,(0,0,0),96); s.matrix_world=Mx
-    l=bpy.data.lights.new('reso','POINT'); l.energy=.28; l.color=(1,.72,.45); l.shadow_soft_size=.035; o=bpy.data.objects.new('reso',l); bpy.context.scene.collection.objects.link(o); o.matrix_world=Mx@Matrix.Translation((0,0,.13))
+    l=bpy.data.lights.new('reso','POINT'); l.energy=.5; l.color=(1,.72,.45); l.shadow_soft_size=.035; o=bpy.data.objects.new('reso',l); bpy.context.scene.collection.objects.link(o); o.matrix_world=Mx@Matrix.Translation((0,0,.13))
     c=bpy.data.curves.new('rt','FONT'); c.body=tekst; c.size=.042; c.align_x='CENTER'; c.align_y='CENTER'; c.space_character=1.35
     to=bpy.data.objects.new('rt',c); bpy.context.scene.collection.objects.link(to); bpy.context.view_layer.update()
     me=bpy.data.meshes.new_from_object(to.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(to)
@@ -543,3 +543,13 @@ def hylle_to(yb,t1,far,ker):
     x=-.28; y=yb-.165
     for c,w,h in(('#8b8f7b',.030,.185),('#e6dfd0',.020,.165),('#6f7683',.034,.195),('#d8d0c0',.024,.172),('#ab8570',.022,.160),('#c4b498',.030,.180)): boks('to_',x,x+w-.001,y,y+.13,1.544,1.544+h,enkel('lig'+c,c,.8),.0015); x+=w
     vase(.19,yb-.09,1.544,ker[0],.14,.05,0)
+
+def leselampe(x,y,mot,svart,skjerm,energi=.4):
+    """Slank leselampe på fot: stang 128 cm, vridbar arm og liten skjerm Ø15 rettet mot punktet mot. Eget utkast."""
+    zt=1.28; m_=Vector(mot); d=(Vector((m_.x,m_.y,zt))-Vector((x,y,zt))); d.normalize(); a=Vector((x,y,zt)); e=a+d*.36+Vector((0,0,.05))
+    dreid('ll',[(.0005,0),(.125,0),(.125,.010),(.118,.014),(.0005,.014)],svart,(x,y,0),64)
+    stang('ll',(x,y,.012),(x,y,zt+.02),.007,.007,svart); stang('ll',tuple(a),tuple(e),.0055,.0055,svart)
+    r=(m_-e).normalized(); M_=r.to_track_quat('Z','Y').to_matrix().to_4x4(); M_.translation=e-r*.03
+    for prof,mt in(([(.0005,-.002),(.026,-.002),(.028,.0),(.075,.115),(.0735,.115),(.0265,.0025),(.0005,.0025)],skjerm),):
+        s=dreid('ll',prof,mt,(0,0,0),72); s.matrix_world=M_
+    l=bpy.data.lights.new('lese','POINT'); l.energy=energi; l.color=(1,.70,.42); l.shadow_soft_size=.022; o=bpy.data.objects.new('lese',l); bpy.context.scene.collection.objects.link(o); o.matrix_world=M_@Matrix.Translation((0,0,.065))

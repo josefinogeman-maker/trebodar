@@ -267,6 +267,7 @@ def mobler_inn(t):
     merk('T1',stor_)
     merk('P1',lambda:M.monstera(.60,15.40,M.enkel('potte','#c9beac',.85),M.enkel('jord','#3a2c22',.95),1.02,5,yb,.172))
     M.oslolampe(3.62,15.28,M.enkel('lampesort','#161616',.45),M.gardinmat('skjerm','#cdbb9d'),M.enkel('resotekst','#2a211a',.8),math.radians(-168))
+    M.leselampe(.40,14.70,(.78,13.98,.72),M.enkel('lampesort','#161616',.45),M.enkel('leseskjerm','#cdbb9d',.6))
     # medievegg: benk, tv, skinner, kart
     M.boks('lb',.22,2.0,yv+.005,yv+.42,.16,.50,ask,.004)
     for k in range(3):
