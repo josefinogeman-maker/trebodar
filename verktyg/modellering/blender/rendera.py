@@ -21,6 +21,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import josefin  # noqa: E402  (Josefins inredning)
 import material  # noqa: E402
 import omgivning  # noqa: E402
 import scen as S  # noqa: E402
@@ -47,6 +48,7 @@ if SCEN.get("omgivning"):
 portaler = [o for o in bpy.data.objects if o.name.startswith("Portal ")]
 lampor = S.lampor(SCEN.get("lampor", {}))
 armaturer = S.armaturer(SCEN.get("armaturer", []))
+josefin.inred()
 # bilderna som materialen pekar på (Poly Havens modeller tar med sina egna): en som saknas blir rosa i bilden
 saknade = sorted({bpy.path.abspath(b.filepath, library=b.library) for b in bpy.data.images
                   if b.source == "FILE" and b.filepath and not b.packed_file
@@ -76,6 +78,7 @@ def stall_in(namn: str, vy: dict) -> None:
     S.vitbalans(sc, vy.get("vitbalans") or S.dagsljusets_vitbalans(vy["ljus"]))
     if "matyta" not in vy:
         sc.camera = S.kamera(namn, vy)
+        josefin.kamera(sc, namn)
     natthimmel.stall_in(natt, Vector(vy["kamera"]) / 1000 if "kamera" in vy else None)
 
 
@@ -110,6 +113,7 @@ for namn, vy in SCEN["vyer"].items():
     sc.render.filepath = os.path.join(SCEN["ut"], f"{namn}.png")
     t0 = time.time()
     bpy.ops.render.render(write_still=True)
+    josefin.efterbehandla(sc.render.filepath, namn, vy)
     print("RENDERAD", sc.render.filepath, f"({time.time() - t0:.0f} s)")
 
 if SCEN.get("blend"):

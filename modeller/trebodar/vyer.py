@@ -135,6 +135,22 @@ TEXTER = {
 TEKNIK = {"stomme", "detalj-spot", "detalj-tubspot", "detalj-kallarkanal", "detalj-1c", "detalj-takhuv",
           "detalj-takflakt", "detalj-teknikrum"}
 
+# Josefins vyer av vardagsrummet med hennes inredning (verktyg/modellering/blender/josefin.py)
+_JD, _JK = {"VR-T3": 0.5}, {"VR-T3": 0.22}
+_JKVALL = (9, 20, "19:20", "sol")
+for _n, _t, _k, _m, _l, _lj, _ta in (
+    ("J1-mot-soffan", "Josefin: mot soffan", [4070, 13350, 1560], [170, 13415, 1120], 15.5, INNE_LJUS, _JD),
+    ("J2-mot-havet", "Josefin: mot havet", [3850, 10950, 1550], [1750, 15000, 950], 19, INNE_LJUS, _JD),
+    ("J3-fran-hallen-dag", "Josefin: från hallen, dag", [620, 11700, 1550], [3050, 14700, 1050], 17, INNE_LJUS, _JD),
+    ("J4-fran-hallen-kvall", "Josefin: från hallen, kväll", [620, 11700, 1550], [3050, 14700, 1050], 17, _JKVALL, _JK),
+    ("J5-mot-kartan-dag", "Josefin: mot kartan, dag", [2300, 15480, 1550], [1700, 11070, 950], 18, INNE_LJUS, _JD),
+    ("J6-mot-kartan-kvall", "Josefin: mot kartan, kväll", [2300, 15480, 1550], [1700, 11070, 950], 18, _JKVALL, _JK),
+    ("J7-ovanifran", "Josefin: ovanifrån", [2150, 13300, 9500], [2150, 13301, 0], 43, INNE_LJUS, _JD),
+    ("J8-hyllorna", "Josefin: hyllorna nära", [2750, 14250, 1450], [170, 15200, 1160], 30, INNE_LJUS, {"VR-T3": 0.4}),
+):
+    VYER[_n] = {"kamera": _k, "mal": _m, "lins": _l, "ljus": _lj, "inne": True, "tand": _ta}
+    TEXTER[_n] = _t
+
 # Inomhusbilderna: (nummer, rum, vy, objektiv, kamerans läge (x, y) [, golvets z], målet (x, y, z))
 _INNE = [
     ("I01", "allrum", "mot-kok", "vid", (5100, 10450), (11500, 8300, 1300)),
