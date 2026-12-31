@@ -97,7 +97,6 @@ _vid_flakten = vid_tak("3NV", langs_vaggen("3NV", (0.0, _Y_FLAKT, 0.0)))
 
 ROR = [
     _tak("G01", 1, "HA-B1", "VR-B1", ((400.0, 10850.0),)),          # runt takfönstret TF3
-    _rakt("G01", 2, "VR-B1", "VR-B2"),
     _rakt("G02", 1, "AL-B1", "AL-B2"),
     _ned_i_vaggen("G02-R2", "AL-B2", "L19", 1, "BL-D01"),       # brandlarmets matning ned i badrummets L19
     _tak("G02", 3, "AL-B1", "GA-B1"),

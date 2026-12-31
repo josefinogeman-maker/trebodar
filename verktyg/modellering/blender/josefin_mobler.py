@@ -115,6 +115,22 @@ def gardin(x0,y0,x1,y1,z0,z1,mat,folder=14,amp=.035):
             p=a+d*L*i/n+nn*amp*k*math.sin(fas[i]); v.append((p[0],p[1],z))
     f=[(r*(n+1)+i,r*(n+1)+i+1,(r+1)*(n+1)+i+1,(r+1)*(n+1)+i) for r in range(7) for i in range(n)]
     return obj('ga',v,f,mat)
+def gardinlist(L,z,ask,metall,ga=(),gap=.033,b=.021,h=.040):
+    """Viktors gardinlist (mail 2026-12-30): askprofil h høy med frest spor bak, skinne av metall i sporet, askestaver
+    Ø10 mm inn i veggen hver 40. cm. Lokalt: x langs veggen, y ut fra veggen, z = profilens overkant. ga = der
+    gardinene henger (x0, x1). gap (veggen til profilen) er ikke gitt av Viktor. Returnerer gardinens y og overkant."""
+    zb=z-h; y0,y1=gap,gap+b; s0,s1,sd=zb+.007,zb+.026,.011
+    P=[(y0,zb),(y1,zb),(y1,z),(y0,z),(y0,s1),(y0+sd,s1),(y0+sd,s0),(y0,s0)]; n=len(P)
+    v=[(x,p,q) for x in(0,L) for p,q in P]
+    f=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]+[tuple(range(n))[::-1],tuple(range(n,2*n))]
+    o=obj('gardinlist',v,f,ask,False); m=o.modifiers.new('b','BEVEL'); m.width=.001; m.segments=2; m.limit_method='ANGLE'
+    boks('gardinskinne',.004,L-.004,y0+.001,y0+sd-.0005,s0+.001,s1-.001,metall,0)
+    k=max(1,int((L-.10)/.40)); a=(L-k*.40)/2
+    for i in range(k+1): stang('gardinstav',(a+i*.40,-.004,z-.007),(a+i*.40,y0+.004,z-.007),.005,.005,ask)
+    for x0,x1 in ga:
+        for i in range(7):
+            x=x0+(x1-x0)*(i+.5)/7; stang('gardinkrok',(x,y0-.003,s0+.008),(x,y0-.003,zb-.016),.0012,.0012,metall,8)
+    return y0+.006,zb-.008
 def vase(x,y,z,mat,h=.28,r=.09,t=0):
     pr=[[(.6,0),(1,.25),(1.05,.5),(.8,.8),(.35,.9),(.38,1),(.3,.99)],[(.55,0),(.8,.1),(.95,.55),(1,1),(.94,.99),(.88,.5),(.5,.08)],[(.7,0),(.72,.6),(.72,1),(.66,.99),(.6,.1)]][t]
     c=np.array(pr); s=np.linspace(0,len(c)-1,30); P=[(float(np.interp(q,range(len(c)),c[:,0]))*r,float(np.interp(q,range(len(c)),c[:,1]))*h) for q in s]
@@ -206,7 +222,7 @@ def spilesofa(tre,stoff,pp=()):
         for y0,sp in((-.27,-.04),(.27,.03)): stang('ss',(sx*(b-.17),y0+sp,0),(sx*(b-.19),y0,.19),.015,.025,tre)
     boks('ss',-b,b,d-.03,d,.19,.29,tre,.006); boks('ss',-b,b,-d,-d+.03,.19,.29,tre,.006); boks('ss',-b+.03,b-.03,-d+.03,d-.03,.21,.235,tre,.003)
     for sx in(-1,1):
-        x0,x1=sorted((sx*b,sx*(b-.03))); boks('ss',x0,x1,-d,d,.19,.29,tre,.005)
+        x0,x1=sorted((sx*b,sx*(b-.03))); boks('ss',x0,x1,-d+.028,d-.028,.19,.29,tre,.005)   # mellom for- og baksarg, ellers ligger to flater oppå hverandre
         o=boks('ss',x0,x1,-d,d,.55,.60,tre,.006)
         for k in range(6): yy=-d+.03+k*(2*d-.06)/5; boks('ss',(x0+x1)/2-.011,(x0+x1)/2+.011,yy-.02,yy+.02,.28,.56,tre,.003)
     boks('ss',-b,b,-d,-d+.035,.69,.74,tre,.006)
@@ -543,6 +559,21 @@ def hylle_to(yb,t1,far,ker):
     x=-.28; y=yb-.165
     for c,w,h in(('#8b8f7b',.030,.185),('#e6dfd0',.020,.165),('#6f7683',.034,.195),('#d8d0c0',.024,.172),('#ab8570',.022,.160),('#c4b498',.030,.180)): boks('to_',x,x+w-.001,y,y+.13,1.544,1.544+h,enkel('lig'+c,c,.8),.0015); x+=w
     vase(.19,yb-.09,1.544,ker[0],.14,.05,0)
+
+def pullampe(x,y,mot,tre,trefot,skjerm,snor,energi=.4):
+    """Muuto Pull: eikestang 150 cm, fot Ø31,5, tekstilskjerm Ø27 i svart snor. Mål fra butikk, form etter produktbilde. Skjermen peker mot mot."""
+    f0=set(bpy.data.objects); H=1.50
+    dreid('pl',[(.0005,0),(.155,0),(.1575,.003),(.1575,.021),(.154,.025),(.0005,.025)],trefot,(0,0,0),96)
+    stang('pl',(0,0,.02),(0,0,H),.0135,.0135,tre,32)
+    tilt=math.radians(22); T_=Matrix.Translation((.076,0,1.312))@Matrix.Rotation(math.pi-tilt,4,'Y')
+    dreid('pl',[(.0005,0),(.008,0),(.011,.014),(.024,.036),(.030,.050),(.0005,.050)],tre,(0,0,0),48).matrix_basis=T_
+    dreid('pl',[(.028,.047),(.081,.047),(.135,.277),(.1335,.277),(.0797,.0485),(.028,.0485)],skjerm,(0,0,0),96).matrix_basis=T_
+    rad('pl',[(.076,0,1.310),(.066,0,1.35),(.030,0,1.46),(.012,0,1.503),(0,0,1.500)],.0026,snor)
+    rad('pl',[(-.010,0,1.375),(-.034,0,1.372),(-.052,0,1.31),(-.046,0,1.24),(-.010,0,1.222)],.0026,snor)
+    rad('pl',[(-.010,0,.105),(-.036,0,.100),(-.044,0,.055),(-.046,0,.026)],.0026,snor)
+    l=bpy.data.lights.new('lese','POINT'); l.energy=energi; l.color=(1,.70,.42); l.shadow_soft_size=.03; o=bpy.data.objects.new('lese',l); bpy.context.scene.collection.objects.link(o); o.matrix_basis=T_@Matrix.Translation((0,0,.15))
+    G=Matrix.Translation((x,y,0))@Matrix.Rotation(math.atan2(mot[1]-y,mot[0]-x),4,'Z')
+    for o in set(bpy.data.objects)-f0: o.matrix_world=G@o.matrix_basis
 
 def leselampe(x,y,mot,svart,skjerm,energi=.4):
     """Slank leselampe på fot: stang 128 cm, vridbar arm og liten skjerm Ø15 rettet mot punktet mot. Eget utkast."""

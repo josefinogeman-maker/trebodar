@@ -43,7 +43,7 @@ class Grupp:
 
 
 GRUPPER = [
-    Grupp("G01", "Belysning hall och vardagsrum", 10, 1, 1.5, ("HA-B1", "VR-B1", "VR-B2")),
+    Grupp("G01", "Belysning hall och vardagsrum", 10, 1, 1.5, ("HA-B1", "VR-B1")),
     Grupp("G02", "Belysning allrum, gång och kök, brandlarmet", 10, 1, 1.5,
           ("AL-B1", "AL-B2", "BL-D01", "GA-B1", "KO-B1", "KO-B2")),
     Grupp("G03", "Sovrum och kontor i mittre huskroppen, belysning och uttag", 10, 1, 1.5, ("KT-B1", "SV-B1", "SV-U1")),

@@ -11,8 +11,10 @@ import numpy as np
 import tra
 from mathutils import Vector
 
-VALGT = {"KA_lukket", "to_stoler", "TO", "P1", "T1", "rundt"}     # kartan, stolarna, hyllorna, växten, tavlan, bordet
+# kartan, stolarna, hyllorna, växten, tavlan, bordet, gardinlisten (GS_ask: ask med dold skena, GS_hvit: vit skena)
+VALGT = {"KA_lukket", "to_stoler", "TO", "P1", "T1", "rundt", "GS_ask"}
 PANEL = 95.0
+PANEL_HVIT = True                                                          # False: den tidigare panelen med tydligare kvist
 GOLV = [(.05, 3.45, 8.62, 15.72), (3.45, 4.45, 6.08, 15.72), (4.45, 9.45, 6.08, 10.95), (9.45, 13.75, 7.45, 12.45),
         (9.45, 10.95, 2.95, 7.45)]
 TEMA = dict(sofa='#d5cab5', pute=['#8b8f7b', '#ab8570', '#e6dfd0'], teppe=('#d9cfbc', '#cbbfa8'), sete='#a07f62',
@@ -51,10 +53,11 @@ def panel(bredd):
     """Smal vit träpanel som i Vegahytta: stående på väggarna och vidare upp i taket, fogarna möts."""
     kod = inspect.getsource(tra.bradpanel)
     ny = kod.replace('(i_fog, -0.82)', '(i_fog, -0.5)').replace(
+        '(kvist, 0.5), (kvistkant, 0.3)', '(kvist, _f(d, "kvistsyn", 0.5)), (kvistkant, 0.6 * _f(d, "kvistsyn", 0.5))').replace(
         '    b = _f(d, "bredd", 145.0) / 1000\n',
         '    T = m("ADD", m("MULTIPLY", T, _f(d, "tecken", 1.0)), _f(d, "skift", 0.0))\n'
         '    b = _f(d, "bredd", 145.0) / 1000\n', 1)
-    if 'i_fog, -0.5' not in ny or '"skift"' not in ny:
+    if 'i_fog, -0.5' not in ny or '"skift"' not in ny or '"kvistsyn"' not in ny:
         raise RuntimeError("tra.bradpanel har ändrats: anpassa josefin.panel")
     exec(compile('from __future__ import annotations\n' + ny, 'panel', 'exec'), tra.__dict__)
     material.TYPER['bradpanel'] = tra.bradpanel
@@ -62,6 +65,8 @@ def panel(bredd):
     b = (y1 - y0) / round((y1 - y0) * 1000 / bredd) * 1000                    # hela plankor mellan gavlarna
     g = dict(typ='bradpanel', behandling='tackfarg', farg='#f3f2ec', farg2='#e4e1d8', genomslag=.10, strimmor=0.,
              relief=.5, kvistar=1.1, skarvar=0., grovhet=.62, variation=.035, fog=3.5, bredd=b)
+    if PANEL_HVIT:                                                             # vitare, kvistarna anas bara (Josefin 2026-12-30)
+        g.update(farg='#fbfbf8', farg2='#f3f2ee', genomslag=.03, variation=.02, kvistsyn=.13, kvistandel=.6)
     material.skapa('Panel gavel', {**g, 'riktning': 'y', 'tvars': 'x'})
 
     def rett(o, langs, tvars, akse):
@@ -108,6 +113,10 @@ def inred():
 
 def kamera(sc, namn):
     sc.camera.data.clip_start = 7.25 if namn.startswith('J7') else .02
+    lav = namn.startswith('JL')                                            # JL: gardinlisten 10 cm lavere, alle andre: dagens høyde
+    for o in bpy.data.objects:
+        if o.get('sett') in ('GS_ask', 'GS_ask_lav'):
+            o.hide_render = (o['sett'] == 'GS_ask_lav') != lav
 
 
 def rummets_trad():
@@ -241,8 +250,19 @@ def mobler_inn(t):
         M.flisbord(1.71,13.415,mt['Bøk'],mt['Bøk rav']); M.vase(1.70,13.60,.565,ke[1],.055,.085,1)
     merk('flis',flis)
     zd=min(S_.ray_cast(dg(),(4.152,y,1.6),(0,0,1))[1].z for y in(11.8,13.4,15.2))-.001; print('GARDIN',round(zd,3))
-    M.boks('skinne',4.122,4.152,11.40,15.66,zd-.016,zd,M.enkel('skinnehvit','#f2f1e8',.88),0)
-    M.gardin(4.098,15.14,4.098,15.395,.015,zd-.012,lin,6,.040); M.gardin(4.098,15.405,4.098,15.66,.015,zd-.012,lin,6,.040)
+    def skinne_hvit():                                                     # tidligere utgave, beholdt: hvit skinne oppe ved taket
+        M.boks('skinne',4.122,4.152,11.40,15.66,zd-.016,zd,M.enkel('skinnehvit','#f2f1e8',.88),0)
+        M.gardin(4.098,15.14,4.098,15.395,.015,zd-.012,lin,6,.040); M.gardin(4.098,15.405,4.098,15.66,.015,zd-.012,lin,6,.040)
+    def skinne_ask(ned=0.):                                                # Viktors gardinlist, samme ask som rundt vinduene; ned = m lavere
+        tr=[S_.ray_cast(dg(),(3.9,y,zd-.03),(1,0,0))[1].x for y in(11.8,13.4,15.2)]; xw=min(tr)
+        print('GARDINLIST vegg',[round(q,3) for q in tr],'dor',[round(S_.ray_cast(dg(),(3.9,y,1.6),(1,0,0))[1].x,3) for y in(11.8,12.4,13.0,13.6,14.2,14.8)])
+        r=[]; M.gruppe(lambda:r.append(M.gardinlist(4.26,zd-.010-ned,ask,M.enkel('skinnemetall','#b9b9b6',.35,1),((3.74,3.995),(4.005,4.26)))),xw,11.40,math.pi/2)
+        xg=xw-r[0][0]
+        for a,b in((15.14,15.395),(15.405,15.66)): M.gardin(xg,a,xg,b,.015,r[0][1],lin,6,.024)    # 5 cm dype folder: går akkurat fri av gulvlisten (15 mm)
+    if 'GS_ask' in VALGT:                                                  # prøve, 10 cm lavere: vises bare i vyene JL (se kamera)
+        f0=set(bpy.data.objects); skinne_ask(.10)                          # før den høye, så strålen mot veggen ikke treffer listen
+        for o in set(bpy.data.objects)-f0: o['sett']='GS_ask_lav'; o.hide_render=True
+    merk('GS_hvit',skinne_hvit); merk('GS_ask',skinne_ask)
     yg=S_.ray_cast(dg(),(.6,14.95,1.9),(0,1,0))[1].y; print('GAVL',round(yg,3))
     op=bpy.data.materials.new('opal'); op.use_nodes=True; n_=op.node_tree; n_.nodes.clear(); o_=n_.nodes.new('ShaderNodeOutputMaterial'); e_=n_.nodes.new('ShaderNodeEmission'); e_.inputs[0].default_value=(1,.62,.33,1); e_.inputs[1].default_value=v_op; n_.links.new(e_.outputs[0],o_.inputs[0])
     FB=['#8b8f7b','#ab8570','#e6dfd0','#d8d0c0','#6f7683','#c4b498']; xc=.60; yb=yg-.001
@@ -267,7 +287,8 @@ def mobler_inn(t):
     merk('T1',stor_)
     merk('P1',lambda:M.monstera(.60,15.40,M.enkel('potte','#c9beac',.85),M.enkel('jord','#3a2c22',.95),1.02,5,yb,.172))
     M.oslolampe(3.62,15.28,M.enkel('lampesort','#161616',.45),M.gardinmat('skjerm','#cdbb9d'),M.enkel('resotekst','#2a211a',.8),math.radians(-168))
-    M.leselampe(.40,14.70,(.78,13.98,.72),M.enkel('lampesort','#161616',.45),M.enkel('leseskjerm','#cdbb9d',.6))
+    # Tidligere utkast, beholdt: M.leselampe(.40,14.70,(.78,13.98,.72),M.enkel('lampesort','#161616',.45),M.enkel('leseskjerm','#cdbb9d',.6))
+    M.pullampe(.40,14.65,(.78,13.98,.72),mt['Eik st'],mt['Eik l'],M.gardinmat('pullskjerm','#f1ece0'),M.enkel('lampesort','#161616',.45))
     # medievegg: benk, tv, skinner, kart
     M.boks('lb',.22,2.0,yv+.005,yv+.42,.16,.50,ask,.004)
     for k in range(3):
