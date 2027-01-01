@@ -23,6 +23,8 @@ renderer og ligger i `verktyg/modellering/blender/`. Versjon 1 til 4 er tidliger
 | Hallen | `josefin_rodhus.py` | `RHAHn…`, `RHAHp…` | Under arbeid, skisser |
 | Stuen | `josefin.py`, `josefin_mobler.py`, `josefin_kart.py` | `J1` til `J9` | Versjon 4 med blått i stedet for grønt: under arbeid. `BLATT = False` gir fargene i versjon 4 |
 
+De godkjente dagsbildene av badet er tatt i overskyet lys, 20. april kl. 14.00 (`(4, 20, "14:00", "mulet")`), ikke i sol.
+
 Utsnittene står i `modeller/trebodar/vyer.py`, og `rendera.py` henter inn rommet når bildets navn begynner med MP, MG eller RH.
 Andre bildenavn er eldre forslag, beholdt for sammenligning. Forkastede forslag til barnerommene er ikke med.
 
