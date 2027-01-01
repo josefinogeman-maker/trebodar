@@ -20,7 +20,7 @@ GOLV = [(.05, 3.45, 8.62, 15.72), (3.45, 4.45, 6.08, 15.72), (4.45, 9.45, 6.08, 
 TEMA = dict(sofa='#d5cab5', pute=['#8b8f7b', '#ab8570', '#e6dfd0'], teppe=('#d9cfbc', '#cbbfa8'), sete='#a07f62',
             lin='#ece5d6', keramikk=['#8b8f7b', '#e6ddcc', '#ab8570'], stoltre='Ask')
 BLATT = True                                                               # blått i stället för grönt (Josefin 2027-01-01); False: version 4
-GRONT = {'vas': '#7c8698', 'bok': '#7a8394', 'tavla': '#5d7085'} if BLATT else {'vas': '#8b8f7b', 'bok': '#8b8f7b', 'tavla': '#7d846d'}
+GRONT = {'vas': '#8f959e', 'bok': '#8a9099', 'tavla': '#5d7085'} if BLATT else {'vas': '#8b8f7b', 'bok': '#8b8f7b', 'tavla': '#7d846d'}
 TEMA['keramikk'][0] = GRONT['vas']                                         # vasen på tv-bänken och på hyllan
 v_op = 2.2
 # ljusning och vitbalans per vy: (faktor, (r, g, b), kväll)
