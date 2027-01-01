@@ -19,6 +19,9 @@ GOLV = [(.05, 3.45, 8.62, 15.72), (3.45, 4.45, 6.08, 15.72), (4.45, 9.45, 6.08, 
         (9.45, 10.95, 2.95, 7.45)]
 TEMA = dict(sofa='#d5cab5', pute=['#8b8f7b', '#ab8570', '#e6dfd0'], teppe=('#d9cfbc', '#cbbfa8'), sete='#a07f62',
             lin='#ece5d6', keramikk=['#8b8f7b', '#e6ddcc', '#ab8570'], stoltre='Ask')
+BLATT = True                                                               # blått i stället för grönt (Josefin 2027-01-01); False: version 4
+GRONT = {'vas': '#7c8698', 'bok': '#7a8394', 'tavla': '#5d7085'} if BLATT else {'vas': '#8b8f7b', 'bok': '#8b8f7b', 'tavla': '#7d846d'}
+TEMA['keramikk'][0] = GRONT['vas']                                         # vasen på tv-bänken och på hyllan
 v_op = 2.2
 # ljusning och vitbalans per vy: (faktor, (r, g, b), kväll)
 LJUS = {"J4": (1.75, (.84, 1, 1.30), True), "J6": (1.65, (1.03, 1, .98), True), "J5": (2.0, (.97, 1, 1.12), False),
@@ -278,9 +281,9 @@ def mobler_inn(t):
     for nn,fn in(('VA',lambda:M.hv_a(0,mt['Eva ram'])),('VB',lambda:M.hv_b(0,ask,fb)),('VC',lambda:M.hv_c(0,mt['Eik l'],fb)),('VD',lambda:M.hv_d(0,ask)),('VE',lambda:M.hv_e(0,mt['Eva ram'],ask,fb,ke[1]))):
         merk(nn,lambda:M.gruppe(fn,x1_,15.30,math.pi/2))
     for nn,a_,b_ in(('KE',mt['Eik l'],mt['Eik st']),('KB',mt['Bjørk l'],mt['Bjørk st'])): merk(nn,lambda:M.gruppe(lambda:M.hylle_kryss(0,a_,b_,fb,ke),x1_,15.27,math.pi/2))
-    merk('TO',lambda:M.gruppe(lambda:M.hylle_to(0,mt['Eik l'],fb,ke),x1_,15.28,math.pi/2))
+    merk('TO',lambda:M.gruppe(lambda:M.hylle_to(0,mt['Eik l'],fb,ke,GRONT['bok']),x1_,15.28,math.pi/2))
     merk('H8',lambda:M.gruppe(lambda:M.hylle_e5(0,0,mt['Eik l'],['#8b8f7b','#e6dfd0','#6f7683','#d8d0c0','#ab8570','#c4b498']),x1_,15.30,math.pi/2))
-    def stor(): M.stortavle(.90,1.20,mt['Eva ram'])
+    def stor(): M.stortavle(.90,1.20,mt['Eva ram'],GRONT['tavla'])
     def stor_():
         f0=set(bpy.data.objects); M.gruppe(stor,x2_,11.99,math.pi/2)
         for o in set(bpy.data.objects)-f0: o.matrix_world=__import__('mathutils').Matrix.Translation((0,0,.98))@o.matrix_world

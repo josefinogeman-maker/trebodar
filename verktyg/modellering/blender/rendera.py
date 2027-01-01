@@ -49,6 +49,14 @@ portaler = [o for o in bpy.data.objects if o.name.startswith("Portal ")]
 lampor = S.lampor(SCEN.get("lampor", {}))
 armaturer = S.armaturer(SCEN.get("armaturer", []))
 josefin.inred()
+MATPLASS = any(n[:2] in ("MP", "MG") for n in SCEN["vyer"])     # matplatsen och köket: bara för vyerna MP… och MG…
+if MATPLASS:
+    import josefin_matplass
+    josefin_matplass.inred(armaturer)
+RODHUS = any(n.startswith("RH") for n in SCEN["vyer"])     # det røde huset, hallen och badrummet: bara för vyerna RH…
+if RODHUS:
+    import josefin_rodhus
+    josefin_rodhus.inred()
 # bilderna som materialen pekar på (Poly Havens modeller tar med sina egna): en som saknas blir rosa i bilden
 saknade = sorted({bpy.path.abspath(b.filepath, library=b.library) for b in bpy.data.images
                   if b.source == "FILE" and b.filepath and not b.packed_file
@@ -79,6 +87,10 @@ def stall_in(namn: str, vy: dict) -> None:
     if "matyta" not in vy:
         sc.camera = S.kamera(namn, vy)
         josefin.kamera(sc, namn)
+        if RODHUS:
+            josefin_rodhus.kamera(namn)
+        if MATPLASS:
+            josefin_matplass.kamera(namn)
     natthimmel.stall_in(natt, Vector(vy["kamera"]) / 1000 if "kamera" in vy else None)
 
 
@@ -114,6 +126,10 @@ for namn, vy in SCEN["vyer"].items():
     t0 = time.time()
     bpy.ops.render.render(write_still=True)
     josefin.efterbehandla(sc.render.filepath, namn, vy)
+    if namn[:2] in ("MP", "MG"):
+        josefin_matplass.efterbehandla(sc.render.filepath)
+    if namn.startswith("RH"):
+        josefin_rodhus.efterbehandla(sc.render.filepath, namn)
     print("RENDERAD", sc.render.filepath, f"({time.time() - t0:.0f} s)")
 
 if SCEN.get("blend"):

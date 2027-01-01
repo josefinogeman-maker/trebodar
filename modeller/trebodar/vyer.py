@@ -156,6 +156,176 @@ for _n, _t, _k, _m, _l, _lj, _ta in (
     VYER[_n] = {"kamera": _k, "mal": _m, "lins": _l, "ljus": _lj, "inne": True, "tand": _ta}
     TEXTER[_n] = _t
 
+# Matplatsen och köket med Josefins inredning (verktyg/modellering/blender/josefin_matplass.py): MP vit träpanel, MG vit gips
+for _p, _pt in (("MP", "vit panel"), ("MG", "vit gips")):
+    for _n, _t, _k, _m, _l in (
+        ("A-fran-koket", "från köket", [12950, 9000, 1600], [7900, 8500, 1100], 20),
+        ("B-fran-allrummet", "från allrummet", [4300, 10150, 1700], [7750, 6750, 1000], 18),
+    ):
+        VYER[_p + _n] = {"kamera": _k, "mal": _m, "lins": _l, "ljus": INNE_LJUS, "inne": True, "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
+        TEXTER[_p + _n] = f"Matplatsen, {_pt}: {_t}"
+# matplatsen ovanifrån (rätvinkligt snitt, josefin_matplass.kamera) och muren i olika tegelfärger
+VYER["MPO-ovanifran"] = {"kamera": [8300, 8450, 6000], "mal": [8300, 8451, 0], "lins": 40, "ljus": INNE_LJUS, "inne": True,
+                         "tand": {"AL-T3": 0.5}}
+TEXTER["MPO-ovanifran"] = "Matplatsen ovanifrån"
+for _n, _t in (("0-vit", "vitt"), ("1-gul", "gult"), ("2-orange", "orange"), ("3-rod", "rött"), ("4-sand", "sandfärgat"),
+               ("5-brun", "brunt")):
+    VYER["MPT" + _n] = {"kamera": [6600, 7800, 1450], "mal": [9000, 6800, 1080], "lins": 20, "ljus": INNE_LJUS, "inne": True,
+                        "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
+    TEXTER["MPT" + _n] = f"Kaminens mur i {_t} tegel"
+    if _n[0] != "0":                                             # samma färger i de två vanliga vyerna (vitt = MPA-, MPB-)
+        for _v, _w, _s in (("MPA", "MPA-fran-koket", "från köket"), ("MPB", "MPB-fran-allrummet", "från allrummet")):
+            VYER[_v + _n] = dict(VYER[_w])
+            TEXTER[_v + _n] = f"Muren i {_t} tegel, {_s}"
+# beige och kalkat tegel med gips, kalkat med panel (beige med panel = MPA4, MPB4; vitt = MPA-, MPB-, MGA-, MGB-)
+for _v, _w in (("MGA4-sand", "MGA-fran-koket"), ("MGB4-sand", "MGB-fran-allrummet"), ("MPA6-kalk", "MPA-fran-koket"),
+               ("MPB6-kalk", "MPB-fran-allrummet"), ("MGA6-kalk", "MGA-fran-koket"), ("MGB6-kalk", "MGB-fran-allrummet")):
+    VYER[_v] = dict(VYER[_w])
+    TEXTER[_v] = f"Muren i {'kalkat' if '6' in _v else 'beige'} tegel, {'panel' if _v[1] == 'P' else 'gips'}"
+# tjock kalkputs, teglet syns inte
+for _v, _w in (("MPA7-tjock-kalk", "MPA-fran-koket"), ("MPB7-tjock-kalk", "MPB-fran-allrummet"),
+               ("MGA7-tjock-kalk", "MGA-fran-koket"), ("MGB7-tjock-kalk", "MGB-fran-allrummet")):
+    VYER[_v] = dict(VYER[_w])
+    TEXTER[_v] = f"Muren med tjock kalk, {'panel' if _v[1] == 'P' else 'gips'}"
+# Wienerbergers Retro-tegel: K Kuura (sidan "retro-gulaktig"), O Olki, P Pellava
+for _n in ("K-kuura", "O-olki", "P-pellava"):
+    for _v, _w in (("MPT", "MPT0-vit"), ("MPA", "MPA-fran-koket"), ("MPB", "MPB-fran-allrummet"),
+                   ("MGA", "MGA-fran-koket"), ("MGB", "MGB-fran-allrummet")):
+        VYER[_v + _n] = dict(VYER[_w])
+        TEXTER[_v + _n] = f"Muren i Wienerberger Retro {_n[2:].capitalize()}, {'panel' if _v[1] == 'P' else 'gips'}"
+# från de stora fönstren mot den stora vita väggen (2C) med inbyggd bokhylla; a vävnad, e stor tavla. MGN = bokhyllan på nära håll
+for _n, _t in (("7a-vav", "tjock kalk och vävnad"), ("7e-tavla", "tjock kalk och stor tavla"), ("Ka-vav", "Kuura Retro och vävnad"),
+               ("Ke-tavla", "Kuura Retro och stor tavla"), ("7a1-smal", "en smal bokhylla"), ("7ad-delad", "två smala bokhyllor"),
+               ("Ka1-smal", "Kuura Retro och en smal bokhylla"), ("Kad-delad", "Kuura Retro och två smala bokhyllor")):
+    VYER["MGC" + _n] = {"kamera": [4900, 10600, 1600], "mal": [6700, 6000, 1500], "lins": 18, "ljus": INNE_LJUS, "inne": True,
+                        "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
+    TEXTER["MGC" + _n] = f"Matplatsen från fönstren, {_t}"
+VYER["MGN7a-bokhylla"] = {"kamera": [6900, 8000, 1400], "mal": [7850, 6000, 1180], "lins": 21, "ljus": INNE_LJUS, "inne": True,
+                          "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
+TEXTER["MGN7a-bokhylla"] = "Den inbyggda bokhyllan"
+VYER["MGNKad-lampa"], TEXTER["MGNKad-lampa"] = dict(VYER["MGN7a-bokhylla"]), "Bokhyllorna med uttag och liten lampa"
+VYER["MGBKad-delad"], TEXTER["MGBKad-delad"] = dict(VYER["MGBK-kuura"]), "Allrummet, Kuura Retro och två smala bokhyllor"
+VYER["MGD7-koket"] = {"kamera": [9500, 10350, 1600], "mal": [13000, 8650, 900], "lins": 20, "ljus": INNE_LJUS, "inne": True,
+                      "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
+TEXTER["MGD7-koket"] = "Köket med bänkskivor i samma sten"
+# Josefin 2026-12-31: kalkad mur, två bokhyllor, ombonat; samma vyer på dagen (april) och på kvällen (sista ljuset i oktober, k sist)
+for _n, _t, _k, _m, _l in (("C", "från fönstren", [4900, 10600, 1600], [6700, 6000, 1500], 18), ("B", "från allrummet", [4300, 10150, 1700], [7750, 6750, 1000], 18),
+                           ("A", "från köket", [12950, 9000, 1600], [7900, 8500, 1100], 20), ("D", "köket", [9500, 10350, 1600], [13000, 8650, 900], 20),
+                           ("E", "samtalsplatsen", [7600, 8550, 1350], [6500, 6000, 950], 20), ("F", "köksfönstren med oljelampor", [11500, 9610, 1500], [13800, 9610, 1300], 20),
+                           ("H", "kökshörnet med inbyggd hylla", [12050, 9250, 1550], [13400, 7450, 1330], 22),
+                           ("L", "elden och bokhyllorna", [5000, 8050, 1300], [8900, 6350, 1000], 20), ("S", "bordet mot de stora fönstren", [5000, 7300, 1450], [8300, 9700, 850], 19)):
+    for _s, _st, _lj in (("", "dag", INNE_LJUS), ("k", "kväll", (10, 20, "18:05", "klart"))):
+        _v = f"MG{_n}7ad{_s}-mys-{_st}"
+        VYER[_v] = {"kamera": _k, "mal": _m, "lins": _l, "ljus": _lj, "inne": True, "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
+        TEXTER[_v] = f"Matplatsen och köket, {_t}, {_st}"
+for _n in "CL":                                                  # matplatsen i blått tema (Josefin 2027-01-01), lite mörkare bild
+    VYER[f"MG{_n}7ad-innsmal3-blaa"], TEXTER[f"MG{_n}7ad-innsmal3-blaa"] = dict(VYER[f"MG{_n}7ad-mys-dag"]), "Matplatsen i blått"
+# köksfläktens raka kåpa (annars den mjuka) och skafferidörren öppen med handdukarna på insidan
+for _n in "DF":
+    VYER[f"MG{_n}7ad-rett"], TEXTER[f"MG{_n}7ad-rett"] = dict(VYER[f"MG{_n}7ad-mys-dag"]), "Köket med rak fläktkåpa"
+for _n in "DF":                                                  # färdiga, enklare fläktar
+    for _s in ("cyl", "box", "aura", "bistro", "blender", "myrholm", "replik", "blender-stal", "blender-ren", "blender-beige", "blender-sand"):
+        VYER[f"MG{_n}7ad-{_s}"], TEXTER[f"MG{_n}7ad-{_s}"] = dict(VYER[f"MG{_n}7ad-mys-dag"]), f"Köket, enklare fläkt: {_s}"
+for _s in ("halvrund", "kjegle", "blokk", "oppover", "fasett", "askkasse", "smalrund", "smalblokk", "smalfasett", "topprund", "toppblokk", "softblokk3", "softblokk8", "innsmal3", "innsmal8", "bredhvit3"):   # egen byggd fläktform: hela köket, rakt framifrån, nära från sidan
+    for _n in "DFV":
+        VYER[f"MG{_n}7ad-{_s}"], TEXTER[f"MG{_n}7ad-{_s}"] = dict(VYER[f"MG{'D' if _n == 'D' else 'F'}7ad-mys-dag"]), f"Köket, egen fläktform: {_s}"
+    VYER[f"MGV7ad-{_s}"].update(kamera=[11250, 11250, 1550], mal=[13500, 9450, 1640], lins=26)
+for _s in ("smalrund", "smalblokk", "topprund", "toppblokk", "softblokk3", "softblokk8", "innsmal3", "innsmal8", "bredhvit3"):                # form A och B från fler håll
+    for _n, _t, _k, _m, _l in (("W", "från skafferisidan", [11300, 7950, 1550], [13500, 9800, 1830], 22),
+                               ("X", "från matplatsen", [8200, 9900, 1550], [13600, 9350, 1450], 26),
+                               ("Y", "längs bänken", [12650, 7750, 1600], [13420, 9750, 1850], 20),
+                               ("R", "från hörnet mot havet", [12350, 11500, 1600], [13500, 9350, 1750], 19),
+                               ("Q", "rakt framifrån, hela", [11400, 9610, 1600], [13670, 9610, 1600], 16)):
+        VYER[f"MG{_n}7ad-{_s}"] = {**VYER["MGF7ad-mys-dag"], "kamera": _k, "mal": _m, "lins": _l}
+        TEXTER[f"MG{_n}7ad-{_s}"] = f"Köket, egen fläktform {_s}, {_t}"
+for _s in ("innsmal3", "innsmal8", "bredhvit3"):                                  # kvällen med fläktens lampor tända
+    for _n in "QWRD":
+        VYER[f"MG{_n}7adk-{_s}"] = {**VYER[f"MG{_n}7ad-{_s}"], "ljus": (10, 20, "18:05", "klart")}
+        TEXTER[f"MG{_n}7adk-{_s}"] = f"Köket, egen fläktform {_s}, kväll"
+VYER["MGT7ad-innsmal3-kannor"] = {**VYER["MGF7ad-mys-dag"], "kamera": [12450, 9350, 1480], "mal": [13540, 10080, 1060], "lins": 30}
+TEXTER["MGT7ad-innsmal3-kannor"] = "Oljekannorna vid spisen"
+VYER["MGT7ad-softblokk3-benk"] = {**VYER["MGF7ad-mys-dag"], "kamera": [12250, 9000, 1650], "mal": [13350, 10350, 900], "lins": 24}
+TEXTER["MGT7ad-softblokk3-benk"] = "Bänkskivan på nära håll"
+VYER["MGU7ad-topprund-hav"] = {**VYER["MGF7ad-mys-dag"], "kamera": [12150, 10500, 1500], "mal": [12720, 12390, 1290], "lins": 28}
+TEXTER["MGU7ad-topprund-hav"] = "Köksfönstret mot havet med Rosdala och oljelamporna"
+VYER["MGU7ad-bredhvit3-hav"], TEXTER["MGU7ad-bredhvit3-hav"] = dict(VYER["MGU7ad-topprund-hav"]), "Köksfönstret mot havet, djupare fönsterbänk"
+VYER["MGT7ad-bredhvit3-fonster"] = {**VYER["MGF7ad-mys-dag"], "kamera": [12350, 9300, 1620], "mal": [13660, 10420, 1230], "lins": 26}
+TEXTER["MGT7ad-bredhvit3-fonster"] = "Fönsterbänken vid spisen på nära håll"
+VYER["MGH7ad-apen"] = {"kamera": [13050, 9150, 1600], "mal": [12720, 7400, 1080], "lins": 20, "ljus": INNE_LJUS, "inne": True,
+                       "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
+TEXTER["MGH7ad-apen"] = "Handdukarna på insidan av skafferidörren"
+
+# Det røde huset, hallen och badrummet med smal vit panel (verktyg/modellering/blender/josefin_rodhus.py)
+for _n, _t, _k, _m, _l in (
+    ("RHA-hallen", "Hallen mot entrén, vit panel", [4250, 10250, 1500], [300, 9500, 1250], 18),
+    ("RHA2-hallen-fran-entren", "Hallen från entrén, golvet", [300, 10150, 1600], [3300, 10050, 350], 20),
+    ("RHA3-tavlorna-mot-entren", "Hallen mot entrén, växtbilderna till höger", [3700, 9850, 1550], [300, 10380, 1250], 24),
+    ("RHA4-tavlorna-rakt-fram", "Hallen, växtbilderna från garderoben", [850, 8000, 1500], [1080, 10940, 1350], 22),
+    ("RHA5-garderoben", "Hallens garderob från hallen", [420, 10700, 1550], [1250, 7700, 1150], 19),
+    ("RHA6-garderoben-och-tavlorna", "Hallen från innersta hörnet, garderoben till höger", [280, 7350, 1600], [1750, 10900, 1250], 19),
+    ("RHA7-fran-entren-med-tavlorna", "Hallen från entrén, växtbilderna till vänster", [300, 9650, 1600], [2500, 10700, 1200], 19),
+    ("RHAV5-garderoben-vit", "Hallens garderob med vita dörrar", [420, 10700, 1550], [1250, 7700, 1150], 19),
+    ("RHAV6-garderoben-vit-och-tavlorna", "Hallen från innersta hörnet, vita garderobsdörrar", [280, 7350, 1600], [1750, 10900, 1250], 19),
+    *((f"RHAF{_i}-garderoben-{_f}", f"Hallens garderob, {_f}", [280, 7350, 1600], [1750, 10900, 1250], 19)
+      for _r in ("123456", "abcdef") for _i, _f in zip(_r, ("gron", "ljusbeige", "beige", "beigegul", "ljus-lera", "lera"))),
+    *(_q for _b in "bc" for _q in (                              # gips, panel bara bakom tavlorna; garderoben ljusbeige (b) eller beige (c)
+        (f"RHAG{_b}3-gips-mot-entren", "Hallen, gips, panel bara bakom tavlorna", [3700, 9850, 1550], [300, 10380, 1250], 24),
+        (f"RHAG{_b}5-gips-garderoben", "Hallens garderob, gips", [420, 10700, 1550], [1250, 7700, 1150], 19),
+        (f"RHAG{_b}6-gips-och-tavlorna", "Hallen från innersta hörnet, gips", [280, 7350, 1600], [1750, 10900, 1250], 19),
+        (f"RHAG{_b}7-gips-fran-entren", "Hallen från entrén, gips", [300, 9650, 1600], [2500, 10700, 1200], 19))),
+    *((f"RHAG{_b}6-farg-{_f}", f"Hallen från innersta hörnet, garderob {_f}", [280, 7350, 1600], [1750, 10900, 1250], 19)
+      for _b, _f in zip("0mnopqr", ("vit", "coral-sand", "sand", "blushing-peach", "harvest-yellow", "savanna-sunset", "beige-c"))),
+    ("RHAHr1-mobel-fran-hallen", "Hallen innerst: möbel, spegel, kristallkrona och knoppar", [900, 10600, 1550], [800, 7200, 1300], 22),
+    ("RHAHr2-knopparna", "Hallens långvägg med knoppar", [1480, 9700, 1550], [200, 8150, 1380], 18),
+    ("RHAHr3-mobel-nara", "Möbeln, spegeln och kristallkronan nära", [860, 9950, 1500], [850, 7200, 1300], 24),
+    ("RHB-badet", "Badrummet, panel i taket och förslag till väggar", [1950, 6950, 1500], [1250, 3800, 1250], 17),
+):
+    VYER[_n] = {"kamera": _k, "mal": _m, "lins": _l, "ljus": INNE_LJUS, "inne": True, "tand": {"HA-T1": 0.5}}
+    TEXTER[_n] = _t
+# hallen ljusare (Josefin 2027-01-01 22:14): spotarna för fullt och mulet, utan solfläcken från takfönstret; n Sand, p Harvest Yellow
+for _b, _f in (("n", "sand"), ("p", "harvest-yellow")):
+    for _i, _k, _m, _l in (("1", [900, 10600, 1550], [800, 7200, 1350], 20), ("5", [420, 10700, 1550], [1250, 7700, 1250], 19)):
+        VYER[f"RHAH{_b}{_i}-{_f}"] = {"kamera": _k, "mal": _m, "lins": _l, "ljus": (4, 20, "14:00", "mulet"), "inne": True, "tand": {"HA-T1": 1.0}}
+        TEXTER[f"RHAH{_b}{_i}-{_f}"] = f"Hallen, garderob {_f}, ljusare"
+# badrummet från sex håll (RHB6 uppifrån utan tak, se josefin_rodhus.kamera)
+for _n, _t, _k, _m, _l in (
+    ("RHB1-fran-dorren", "Badrummet: från dörren", [1950, 6980, 1550], [1000, 3800, 1100], 16),
+    ("RHB2-mot-duschen", "Badrummet: från fönstret mot duschen", [450, 4400, 1550], [2500, 7300, 1200], 16),
+    ("RHB3-mot-badkaret", "Badrummet: mot badkaret", [2350, 4450, 1550], [300, 6700, 1050], 16),
+    ("RHB4-mot-spegeln", "Badrummet: mot spegeln, WC och skåpet", [300, 6600, 1600], [2450, 4700, 1100], 16),
+    ("RHB5-duschen", "Badrummet: duschen", [2380, 6250, 1600], [2720, 7750, 500], 15),
+    ("RHB6-ovanifran", "Badrummet: ovanifrån", [1700, 5900, 9500], [1701, 5900, 0], 34),
+):
+    _q = 0.08 if _n.startswith("RHB6") else 0.4
+    VYER[_n] = {"kamera": _k, "mal": _m, "lins": _l, "ljus": INNE_LJUS, "inne": True, "tand": {"BA-T1": _q, "BA-T2": _q},}
+    TEXTER[_n] = _t
+for _n, _w, _t in (("RHBP1-panel-fran-dorren", "RHB1-fran-dorren", "Badrummet: panel på väggen vid badkaret"),
+                   ("RHBP3-panel-mot-badkaret", "RHB3-mot-badkaret", "Badrummet: panel på väggen vid badkaret"),
+                   ("RHBH1-halv-fran-dorren", "RHB1-fran-dorren", "Badrummet: sten till 1,2 m och panel över"),
+                   ("RHBH2-halv-mot-duschen", "RHB2-mot-duschen", "Badrummet: sten till 1,2 m och panel över"),
+                   ("RHBH6-halv-ovanifran", "RHB6-ovanifran", "Badrummet: sten till 1,2 m och panel över"),
+                   ("RHBI2-forslag-mot-duschen", "RHB2-mot-duschen", "Badrummet, förslag: sten till 1,2 m runt om, rund spegel"),
+                   ("RHBI1-forslag-fran-dorren", "RHB1-fran-dorren", "Badrummet, förslag: från dörren"),
+                   ("RHBI5-forslag-duschen", "RHB5-duschen", "Badrummet, förslag: duschen"),
+                   ("RHBI9-forslag-kvall", "RHB1-fran-dorren", "Badrummet, förslag: kväll, bara lamporna"),
+                   ("RHBI3-forslag-mot-badkaret", "RHB3-mot-badkaret", "Badrummet, förslag: sten till 0,9 m"),
+                   ("RHBI4-forslag-mot-spegeln", "RHB4-mot-spegeln", "Badrummet, förslag: kökets bänkskiva, rund spegel"),
+                   ("RHBH3-halv-mot-badkaret", "RHB3-mot-badkaret", "Badrummet: sten till 1,2 m och panel över")):
+    VYER[_n], TEXTER[_n] = dict(VYER[_w]), _t
+    if _n.startswith("RHBI"):                                    # full belysning i förslaget
+        VYER[_n]["tand"] = {"BA-T1": 1.0, "BA-T2": 1.0}
+    if _n.startswith("RHBI9"):
+        VYER[_n]["ljus"] = (12, 21, "18:00", "sol")
+for _s, _t in (("J", "sten till taket på väggen med handdukstorken"), ("K", "sten till taket på båda väggarna vid badkaret"),
+               ("L", "sten till taket också bak tvättstället"), ("M", "sten till taket bak tvättstället, ljusare trätak, spegeln vid toaletten")):
+    for _i, _w in (("1", "fran-dorren"), ("2", "mot-duschen"), ("3", "mot-badkaret"), ("4", "mot-spegeln"), ("5", "duschen"), ("9", "kvall")):
+        _k = next(k for k in VYER if k.startswith(f"RHBI{_i}"))
+        VYER[f"RHB{_s}{_i}-{_w}"], TEXTER[f"RHB{_s}{_i}-{_w}"] = dict(VYER[_k]), f"Badrummet, högre sten: {_t}"
+for _k in [k for k in VYER if k.startswith("RHBM") and k[4] != "9"]:     # dag: lamporna dämpade, annars blir stenen vid tvättstället gulbrun (Josefin 2027-01-01)
+    VYER[_k]["tand"] = {"BA-T1": 0.2, "BA-T2": 0.2}
+VYER["RHBM7-duschen-innerst"] = {**VYER["RHBM5-duschen"], "kamera": [2250, 5900, 1600], "mal": [2700, 8100, 1100], "lins": 14}
+TEXTER["RHBM7-duschen-innerst"] = "Badrummet: duschen på den innersta väggen, golvbrunnen flyttad inåt"
+
 # Inomhusbilderna: (nummer, rum, vy, objektiv, kamerans läge (x, y) [, golvets z], målet (x, y, z))
 _INNE = [
     ("I01", "allrum", "mot-kok", "vid", (5100, 10450), (11500, 8300, 1300)),

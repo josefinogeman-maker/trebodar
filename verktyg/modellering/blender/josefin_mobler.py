@@ -449,7 +449,7 @@ def hylle_e4(xc,yb,tl,ramme,farger):
     tavle(xc-.115,yb-.055,z+.026,.40,.52,ramme,.09)
     for k,(c,w) in enumerate(zip(farger,(.17,.155,.145))): boks('he_',xc-.315,xc-.315+w,yb-.19,yb-.075,z+.026+k*.024,z+.049+k*.024,enkel('lig'+c,c,.8),.002)
     finerlampe(xc+.225,yb-.105,z+.026)
-def stortavle(b,h,ramme):
+def stortavle(b,h,ramme,nederst='#7d846d'):
     """Stor innrammet tavle, front mot -y, origo midt nede på veggen. Eget motiv: skjærgård i rolige flater."""
     f=.022; p=.075; y=-.030
     boks('st_',-b/2,b/2,y+.008,-.001,0,h,enkel('passepartout2','#f5f2ea',.9),0)
@@ -462,7 +462,7 @@ def stortavle(b,h,ramme):
     fl([(0,0),(1,0),(1,.60),(0,.60)],'#8795a2',3)
     fl(kurve(lambda u:.34+.13*math.exp(-((u-.74)/.26)**2)+.02*math.sin(7*u)),'#c3ab95',4)
     fl(kurve(lambda u:.20+.15*math.exp(-((u-.18)/.24)**2)+.015*math.sin(8*u+1)),'#a87f69',5)
-    fl(kurve(lambda u:.09+.09*math.exp(-((u-.62)/.30)**2)),'#7d846d',6)
+    fl(kurve(lambda u:.09+.09*math.exp(-((u-.62)/.30)**2)),nederst,6)
     fl([(.30+.075*math.cos(a*.17453),.82+.075*W/H*math.sin(a*.17453)) for a in range(36)],'#c58e6f',3)
 def hylle_e5(xc,yb,tl,farger):
     """Enkel hylle med noen få bøker og bjørkelampen."""
@@ -552,12 +552,12 @@ def hylle_kryss(yb,tl,ts,far,ker,z0=1.10,d=.13):
     for c,w,h in rs: boks('kr_',x,x+w-.001,y,y+.115,f[1],f[1]+h,enkel('lig'+c,c,.8),.001); x+=w
     finerlampe(.295,yb-.067,f[1],R=.060,H=.125)
     vase(-.20,yb-.066,f[2],ker[0],.13,.045,0)
-def hylle_to(yb,t1,far,ker):
+def hylle_to(yb,t1,far,ker,bok='#8b8f7b'):
     """To like, enkle hyller rett over hverandre, 66 x 18 cm."""
     for z in(1.14,1.52): boks('to_',-.33,.33,yb-.18,yb,z,z+.024,t1,.005)
     _ligg(-.27,yb-.03,1.164,(('#6f7683',.20,0,.028),('#e6dfd0',.185,.01,.022),('#ab8570',.16,.004,.026))); finerlampe(.20,yb-.092,1.164)
     x=-.28; y=yb-.165
-    for c,w,h in(('#8b8f7b',.030,.185),('#e6dfd0',.020,.165),('#6f7683',.034,.195),('#d8d0c0',.024,.172),('#ab8570',.022,.160),('#c4b498',.030,.180)): boks('to_',x,x+w-.001,y,y+.13,1.544,1.544+h,enkel('lig'+c,c,.8),.0015); x+=w
+    for c,w,h in((bok,.030,.185),('#e6dfd0',.020,.165),('#6f7683',.034,.195),('#d8d0c0',.024,.172),('#ab8570',.022,.160),('#c4b498',.030,.180)): boks('to_',x,x+w-.001,y,y+.13,1.544,1.544+h,enkel('lig'+c,c,.8),.0015); x+=w
     vase(.19,yb-.09,1.544,ker[0],.14,.05,0)
 
 def pullampe(x,y,mot,tre,trefot,skjerm,snor,energi=.4):
