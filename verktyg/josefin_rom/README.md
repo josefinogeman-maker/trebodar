@@ -1,6 +1,6 @@
 # Josefins innredning, versjon 5: alle rommene
 
-Lagret 1. januar 2027. Dette er oppsettet (skriptene), ikke de ferdige bildene. Husets modell er uendret.
+Lagret 1. januar 2027, kjøkkenet oppdatert 2. januar 2027. Dette er oppsettet (skriptene), ikke de ferdige bildene. Husets modell er uendret.
 Rommene ligger to steder: noen er laget direkte i Blender og ligger i denne mappen, resten tegnes i husets vanlige
 renderer og ligger i `verktyg/modellering/blender/`. Versjon 1 til 4 er tidligere commits på samme gren.
 
@@ -18,10 +18,10 @@ renderer og ligger i `verktyg/modellering/blender/`. Versjon 1 til 4 er tidliger
 | Rom | Fil | Bilder | Status |
 |---|---|---|---|
 | Badet | `josefin_rodhus.py` | `RHBM…` | Godkjent |
-| Kjøkkenet | `josefin_matplass.py` | `MG…7ad-bredhvit3…` | Hetten er godkjent. Dypere vindusbrett og ryddet benk er vist, ikke godkjent |
-| Matplassen | `josefin_matplass.py` | `MG…7ad-mys-…`, `MGC7ad-innsmal3-blaa` | Under arbeid |
+| Kjøkkenet | `josefin_matplass.py` | `MG…7ad-bredhvit3…` | Godkjent 2. januar: hvit hette, dypere vindusbrett og én enkel askehylle med bilde og plante |
+| Matplassen | `josefin_matplass.py` | `MGC7ad-bredhvit3-blaa`, `MGL7ad-bredhvit3-blaa` | De blå tekstilene er godkjent. Den store veggen og lampen i bokhyllen er åpne |
 | Hallen | `josefin_rodhus.py` | `RHAHn…`, `RHAHp…` | Under arbeid, skisser |
-| Stuen | `josefin.py`, `josefin_mobler.py`, `josefin_kart.py` | `J1` til `J9` | Versjon 4 med blått i stedet for grønt: under arbeid. `BLATT = False` gir fargene i versjon 4 |
+| Stuen | `josefin.py`, `josefin_mobler.py`, `josefin_kart.py` | `J1` til `J9` | Versjon 4 med blått i stedet for grønt: godkjent. `BLATT = False` gir fargene i versjon 4 |
 
 De godkjente dagsbildene av badet er tatt i overskyet lys, 20. april kl. 14.00 (`(4, 20, "14:00", "mulet")`), ikke i sol.
 

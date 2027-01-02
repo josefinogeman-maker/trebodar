@@ -928,6 +928,89 @@ def fonstersaker():
     ort(12.70, 12.37, z, 'basilika', mt['mp_ker2'], 5)
 
 
+def enkelhylla(y0=11.38, y1=12.02, z=1.45, dj=.12):
+    """En enkel askhylla, 12 cm djup, med en liten tavla och en liten växt, i stället för bokhyllan (Josefin 2027-01-02 06:09)."""
+    sc, ask, k = bpy.context.scene, bpy.data.materials['Ask'], .75
+    bpy.context.view_layer.update()
+    xv = min(sc.ray_cast(bpy.context.evaluated_depsgraph_get(), (13.3, y, z), (1, 0, 0))[1].x for y in (y0 + .02, (y0 + y1) / 2, y1 - .02))
+    print('ENKELHYLLA vägg x', round(xv, 3))
+    if not 13.64 < xv < 13.70:
+        raise RuntimeError(f'ENKELHYLLA: väggen hittades inte, {xv}')
+    f0 = set(bpy.data.objects)                                   # växten, i mindre skala
+    hyllvaxt(y1, z, .162, xv)
+    bpy.context.view_layer.update()
+    S = Matrix.Translation((xv, y1, z)) @ Matrix.Scale(k, 4) @ Matrix.Translation((-xv, -y1, -z))
+    for o in set(bpy.data.objects) - f0:
+        o.matrix_world = S @ o.matrix_world
+    M.boks('vh', xv - dj, xv, y0, y1, z - .024, z, ask, .002)
+    f0 = set(bpy.data.objects)                                   # tavla 30 x 40, lutad mot väggen: hav, skär och himmel i dova färger
+    yc, xb, zb, b, h, r = 11.61, xv - .050, z + .0005, .30, .40, .014
+    M.boks('vh', xb - .010, xb, yc - b / 2 + .002, yc + b / 2 - .002, zb + .002, zb + h - .002, M.enkel('vh_papper', '#f1ece1', .9), 0)
+    for q in ((yc - b / 2, yc - b / 2 + r, zb, zb + h), (yc + b / 2 - r, yc + b / 2, zb, zb + h), (yc - b / 2 + r, yc + b / 2 - r, zb, zb + r), (yc - b / 2 + r, yc + b / 2 - r, zb + h - r, zb + h)):
+        M.boks('vh', xb - .020, xb, *q, ask, .001)
+    bb, hh, zz = .19, .27, zb + .065                             # själva motivet, med passepartout runt
+    for i, (c, fn) in enumerate((('#dcd8cd', lambda u: 1.), ('#b9bcc2', lambda u: .56), ('#858b99', lambda u: .44 + .012 * math.sin(7 * u)),
+                                 ('#a89a86', lambda u: .20 + .17 * math.exp(-((u - .28) / .22) ** 2)), ('#cdb996', lambda u: .10 + .07 * u))):
+        x = xb - .0104 - .0004 * i
+        P = [(x, yc + bb / 2, zz), (x, yc - bb / 2, zz)] + [(x, yc - bb / 2 + bb * j / 40, zz + hh * fn(1 - j / 40)) for j in range(41)]
+        M.obj('vh', P, [tuple(range(len(P)))], M.enkel(f'vh_motiv{i}', c, .9), False)
+    bpy.context.view_layer.update()
+    R_ = Matrix.Translation((xb, 0, zb)) @ Matrix.Rotation(math.asin(.118), 4, 'Y') @ Matrix.Translation((-xb, 0, -zb))
+    for o in set(bpy.data.objects) - f0:
+        o.matrix_world = R_ @ o.matrix_world
+
+
+def hyllvaxt(y1, z, dj, xv):
+    """Hängande klätterväxt i kruka på en hylla vid väggen x = xv, hyllans ände y1 och överkant z."""
+    px, py = xv - .082, y1 - .085                                # krukan Ø 12
+    M.dreid('vh', [(.0005, 0), (.046, 0), (.060, .105), (.056, .105), (.053, .090), (.0005, .090)], M.enkel('mp_krukgods', '#b9a88f', .8), (px, py, z + .0005), 48)
+    M.dreid('vh', [(.0005, .091), (.053, .091)], M.enkel('mp_jord', '#4a3b2e', .95), (px, py, z), 32)
+    grn = [M.enkel(f'mp_ranka{i}', c, .45) for i, c in enumerate(('#55753f', '#6b8a4c', '#48683a'))]
+    stj, rs = M.enkel('mp_rankstjalk', '#7c8a55', .6), np.random.default_rng(12)
+    V, F = [[], [], []], [[], [], []]
+    HJ = ((0, 0), (-.10, .26), (.06, .44), (.30, .46), (.62, .30), (1, 0), (.62, -.30), (.30, -.46), (.06, -.44), (-.10, -.26))
+
+    def blad(p, d, n, l):                                        # hjärtformat blad, lätt kupat
+        d = d.normalized()
+        n = (n - d * n.dot(d)).normalized()
+        g, i = d.cross(n), int(rs.integers(3))
+        k = len(V[i])
+        V[i].append(p + d * l * .35 - n * l * .05)
+        V[i].extend(p + d * l * a + g * l * b + n * l * (.16 * abs(b) - .14 * a * a) for a, b in HJ)
+        F[i].extend((k, k + 1 + j, k + 1 + (j + 1) % 10) for j in range(10))
+
+    def ranka(P, steg, ut):
+        P = [Vector(p) for p in P]
+        M.rad('vh', P, .0016, stj)
+        L = [0.]
+        for a, b in zip(P, P[1:]):
+            L.append(L[-1] + (b - a).length)
+        s, j = .05, 0
+        while s < L[-1]:
+            i = next(q for q in range(len(P) - 1) if L[q + 1] >= s)
+            p, t = P[i].lerp(P[i + 1], (s - L[i]) / (L[i + 1] - L[i])), (P[i + 1] - P[i]).normalized()
+            sida = t.cross(ut).normalized() * (1 if j % 2 else -1)
+            d = sida + ut * rs.uniform(.15, .5) + Vector((0, 0, rs.uniform(-.9, -.4)))
+            blad(p + sida * .012 + ut * .006, d, ut + Vector((0, 0, .5)) + sida * .2, rs.uniform(.040, .062) * (1 - .35 * s / L[-1]))
+            s, j = s + steg * rs.uniform(.8, 1.2), j + 1
+    fx, topp, UT = xv - dj - .018, z + .115, Vector((-1, 0, 0))
+    for dy, ned in ((-.050, .30), (-.012, .46), (.030, .36), (.062, .22)):      # hänger ned framför hyllan
+        y = py + dy
+        ranka([(px - .01, py + dy * .5, z + .095), (px - .050, y, topp + .012), (fx, y + .004, z + .015)]
+              + [(fx - .004 * (k % 2), y + .012 * math.sin(k * 1.7 + dy * 60), z + .015 - ned * k / 5) for k in range(1, 6)], .034, UT)
+    ranka([(px, py + .01, z + .095), (px + .01, y1 - .01, topp), (px, y1 + .020, z - .01)] + [(px - .01, y1 + .022 + .008 * (k % 2), z - .01 - .07 * k) for k in range(1, 5)], .036, Vector((-.7, .7, 0)))
+    u = .62
+    ranka([(px, py, z + .095), (px + .03, py - .02, z + .095 + .095 * u), (xv - .012, py - .05, z + .28 * u), (xv - .010, py - .15, z + .34 * u), (xv - .010, py - .27, z + .36 * u),
+           (xv - .010, py - .39, z + .41 * u)], .040, UT)            # en klättrar uppåt väggen
+    for a in range(9):                                           # tätt med blad över krukan
+        v = a * 2.4
+        r = Vector((math.cos(v), math.sin(v), 0))
+        p = Vector((px, py, z + .10)) + r * .030
+        blad(p, r + Vector((0, 0, .55)), Vector((0, 0, 1)) - r * .4, .055)
+    for i in range(3):
+        M.obj('vh', [tuple(p) for p in V[i]], F[i], grn[i], True)
+
+
 def koselig():
     """Sparat, används inte efter 22:26. Köket ombonat (Josefin 2027-01-01 22:03): gråblå gryta på hällen, pepparkvarn och saltkar, bricka med tekanna, muggar och ljus på ön, kvist i vas."""
     mt = bpy.data.materials
@@ -1014,7 +1097,7 @@ def mysigt():
     karm = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), (13.35, 10.44, 1.150), (1, 0, 0))[1].x
     x = min(13.66, karm - .050)
     muraglia(x, 10.44, sc.ray_cast(bpy.context.evaluated_depsgraph_get(), (x, 10.44, 1.40), (0, 0, -1))[1].z)
-    fonstersaker()
+    enkelhylla()
     kapan()
     skafferidorren()
 

@@ -219,7 +219,7 @@ for _n, _t, _k, _m, _l in (("C", "från fönstren", [4900, 10600, 1600], [6700, 
         VYER[_v] = {"kamera": _k, "mal": _m, "lins": _l, "ljus": _lj, "inne": True, "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
         TEXTER[_v] = f"Matplatsen och köket, {_t}, {_st}"
 for _n in "CL":                                                  # matplatsen i blått tema (Josefin 2027-01-01), lite mörkare bild
-    VYER[f"MG{_n}7ad-innsmal3-blaa"], TEXTER[f"MG{_n}7ad-innsmal3-blaa"] = dict(VYER[f"MG{_n}7ad-mys-dag"]), "Matplatsen i blått"
+    VYER[f"MG{_n}7ad-bredhvit3-blaa"], TEXTER[f"MG{_n}7ad-bredhvit3-blaa"] = dict(VYER[f"MG{_n}7ad-mys-dag"]), "Matplatsen i blått"
 # köksfläktens raka kåpa (annars den mjuka) och skafferidörren öppen med handdukarna på insidan
 for _n in "DF":
     VYER[f"MG{_n}7ad-rett"], TEXTER[f"MG{_n}7ad-rett"] = dict(VYER[f"MG{_n}7ad-mys-dag"]), "Köket med rak fläktkåpa"
@@ -251,6 +251,10 @@ TEXTER["MGU7ad-topprund-hav"] = "Köksfönstret mot havet med Rosdala och oljela
 VYER["MGU7ad-bredhvit3-hav"], TEXTER["MGU7ad-bredhvit3-hav"] = dict(VYER["MGU7ad-topprund-hav"]), "Köksfönstret mot havet, djupare fönsterbänk"
 VYER["MGT7ad-bredhvit3-fonster"] = {**VYER["MGF7ad-mys-dag"], "kamera": [12350, 9300, 1620], "mal": [13660, 10420, 1230], "lins": 26}
 TEXTER["MGT7ad-bredhvit3-fonster"] = "Fönsterbänken vid spisen på nära håll"
+VYER["MGT7ad-bredhvit3-bokhylla"] = {**VYER["MGF7ad-mys-dag"], "kamera": [11700, 10250, 1600], "mal": [13660, 11420, 1520], "lins": 24}
+TEXTER["MGT7ad-bredhvit3-bokhylla"] = "Den enkla hyllan mot hörnet"
+VYER["MGQ7ad-bredhvit3-vid"] = {**VYER["MGQ7ad-bredhvit3"], "kamera": [10900, 9950, 1600], "mal": [13670, 9950, 1600], "lins": 16}   # aldrig 'rett' i namnet, det väljer en gammal fläkt
+TEXTER["MGQ7ad-bredhvit3-vid"] = "Köket rakt framifrån, båda hörnen"
 VYER["MGH7ad-apen"] = {"kamera": [13050, 9150, 1600], "mal": [12720, 7400, 1080], "lins": 20, "ljus": INNE_LJUS, "inne": True,
                        "tand": {"AL-T3": 0.5, "KO-T3": 0.5}}
 TEXTER["MGH7ad-apen"] = "Handdukarna på insidan av skafferidörren"
